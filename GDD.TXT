@@ -1,0 +1,15 @@
+THEME: REVOLUTION
+
+
+Wildcards:
+	- Include a unique combination system (meh)
+	- Include a day&night cycle (i personally like this one)
+	- Include a to-do list (kinda cool)
+
+
+CORE MECHANIC/THEME INTERPRETATION IDEAS:
+	
+	- planetary revolution
+	- political revolution
+	- map spinning
+	
