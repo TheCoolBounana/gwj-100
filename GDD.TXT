@@ -13,3 +13,53 @@ CORE MECHANIC/THEME INTERPRETATION IDEAS:
 	- political revolution
 	- map spinning
 	
+
+Chosen idea: Survival game as an astronaut lost in space
+
+
+Game systems:
+
+	- Terrain generation (infinite procedural gen?)
+		- Planetary systems generation
+
+	- Stars
+		Do not move w.r.t. the coordinate system
+		Drains player meters (fuel/oxygen) if player approaches
+		Kills the player if touched/got too close
+		Can be of variable size
+
+	- Planets
+		Revolves around stars
+		Can be of variable size
+		Spawns structures, either on surface or inside
+
+		Have variable attributes: Atmosphere (how fast oxygen replenishes), gravity
+
+	- Structures
+		Handbuilt small things that spawn on planets
+		Can provide resources such as fuel refill
+
+	- Player, player controls
+		Point and click control scheme or traditional wasd?
+		Has a limited amount of oxygen and fuel
+		Game fails if oxygen runs out
+
+	- User interface
+		- Main menu
+			Play button, options button, credits button
+
+		- Options menu
+			Music, SFX volumes...
+
+
+	OPTIONAL if time permits
+
+	- Black holes
+		Do not move w.r.t. the coordinate system
+		Spawns very rarely
+		Sucks the player in and kills them
+
+	- Exploration log
+		Shadows of planet types/structures that unlock as the player discovers each one
+
+	- More interesting structures
