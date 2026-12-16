@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b56sqk0gndfgv"]
+
+[ext_resource type="PackedScene" uid="uid://cv3y84ru64h78" path="res://scenesandscripts/main.tscn" id="1_8nb52"]
+
+[node name="GameContainer" type="SubViewportContainer" unique_id=1919862458]
+texture_filter = 1
+offset_right = 160.0
+offset_bottom = 128.0
+scale = Vector2(8, 8)
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=859522537]
+size = Vector2i(160, 128)
+
+[node name="Main" parent="SubViewport" unique_id=601820186 instance=ExtResource("1_8nb52")]

@@ -1,8 +1,76 @@
 [gd_scene format=3 uid="uid://btg0ja3kce2l0"]
 
+[ext_resource type="Texture2D" uid="uid://mdsws62hmvl7" path="res://sprites/char.png" id="1_rw63m"]
+[ext_resource type="Script" uid="uid://bwchndhtum8mp" path="res://scenesandscripts/char.gd" id="1_vourw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
+atlas = ExtResource("1_rw63m")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u3jc"]
+atlas = ExtResource("1_rw63m")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prgex"]
+atlas = ExtResource("1_rw63m")
+region = Rect2(32, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_uq7ok"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vourw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u3jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prgex")
+}],
+"loop": 2,
+"name": &"swim",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u3jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vourw")
+}],
+"loop": 1,
+"name": &"to_fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u3jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prgex")
+}],
+"loop": 0,
+"name": &"to_free",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vourw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ja5xy"]
+size = Vector2(10, 14)
 
 [node name="char" type="CharacterBody2D" unique_id=865342876]
+script = ExtResource("1_vourw")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=593202546]
+texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uq7ok")
+animation = &"swim"
+
+[node name="jetpack" type="AnimatedSprite2D" parent="." unique_id=530339672]
+visible = false
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vourw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833538101]
+shape = SubResource("RectangleShape2D_ja5xy")
