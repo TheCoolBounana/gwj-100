@@ -2,14 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://btg0ja3kce2l0" path="res://scenesandscripts/char.tscn" id="1_vs8qi"]
 [ext_resource type="Texture2D" uid="uid://dknq23fvlbe73" path="res://sprites/test_planet.png" id="2_jrgc1"]
+[ext_resource type="PackedScene" uid="uid://dwo4jnf7pqv4a" path="res://scenesandscripts/planet.tscn" id="3_d4u7p"]
 
 [node name="Main" type="Node2D" unique_id=601820186]
 
 [node name="char" parent="." unique_id=865342876 instance=ExtResource("1_vs8qi")]
-position = Vector2(82, 86)
+position = Vector2(73, 83)
 
 [node name="Camera2D" type="Camera2D" parent="char" unique_id=382623700]
 
 [node name="TestPlanet" type="Sprite2D" parent="." unique_id=1561232920]
-position = Vector2(205, 193)
+texture_filter = 1
+position = Vector2(175, 168)
 texture = ExtResource("2_jrgc1")
+
+[node name="Planet" parent="." unique_id=1682384458 instance=ExtResource("3_d4u7p")]
+position = Vector2(-14, 43)
