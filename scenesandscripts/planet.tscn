@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dwo4jnf7pqv4a"]
+
+[ext_resource type="Script" uid="uid://bprjqbdgeyra7" path="res://scenesandscripts/planet.gd" id="1_eol05"]
+[ext_resource type="Shader" uid="uid://dqkouogieugrh" path="res://scenesandscripts/planet.gdshader" id="2_f3rmt"]
+[ext_resource type="Texture2D" uid="uid://dd5qpkhml1mc3" path="res://sprites/planettextures/colorless_test_planet_texture.png" id="3_bq7q8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fmbbg"]
+
+[sub_resource type="Gradient" id="Gradient_f3rmt"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bq7q8"]
+gradient = SubResource("Gradient_f3rmt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jk01d"]
+shader = ExtResource("2_f3rmt")
+
+[node name="Planet" type="CharacterBody2D" unique_id=1682384458]
+script = ExtResource("1_eol05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767245375]
+shape = SubResource("CircleShape2D_fmbbg")
+
+[node name="AtmosphereGlow" type="Sprite2D" parent="." unique_id=2069182622]
+texture = SubResource("GradientTexture2D_bq7q8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2147120572]
+texture_filter = 1
+texture_repeat = 1
+material = SubResource("ShaderMaterial_jk01d")
+texture = ExtResource("3_bq7q8")

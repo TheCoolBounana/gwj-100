@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 # Godot 4+ specific ignores
 .godot/
 /android/
-=======
 .vscode
->>>>>>> 99da712005857bebf978d6e46a244b6e38549147
