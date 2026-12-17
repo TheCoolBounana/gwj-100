@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://btg0ja3kce2l0" path="res://scenesandscripts/char.tscn" id="1_vs8qi"]
 [ext_resource type="Script" uid="uid://b7s8t8gvat65s" path="res://scenesandscripts/bg_stars.gd" id="3_d4u7p"]
-[ext_resource type="PackedScene" uid="uid://be2dvs67uebh4" path="res://scenesandscripts/solar_system.tscn" id="4_1icwx"]
 [ext_resource type="Script" uid="uid://bp1oknkquuhy6" path="res://scenesandscripts/proc_gen.gd" id="4_fmoa6"]
 
 [node name="Main" type="Node2D" unique_id=601820186]
@@ -11,8 +10,6 @@
 position = Vector2(1120, 392)
 
 [node name="Camera2D" type="Camera2D" parent="char" unique_id=382623700]
-
-[node name="TestSolarSystem" parent="." unique_id=1578688403 instance=ExtResource("4_1icwx")]
 
 [node name="bg_stars_1" type="Parallax2D" parent="." unique_id=1250073203]
 modulate = Color(1.2506272, 1.2506272, 1.2506272, 1)

@@ -16,7 +16,9 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 	print(x_chunk_coord,y_chunk_coord)
 	
 	var chunk_rng = RandomNumberGenerator.new()
-	chunk_rng.seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
+	var chunk_seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
+	
+	chunk_rng.seed = chunk_seed
 	
 	var planet_pos_x = chunk_rng.randi_range(0,CHUNK_SIZE)
 	var planet_pos_y = chunk_rng.randi_range(0,CHUNK_SIZE)
@@ -40,13 +42,13 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 				if generated_chunks.has(coords) and generated_chunks[coords] != null:
 					var this_chunk_star_pos = generated_chunks[coords]
 				
-					if (this_chunk_star_pos - solarsystem_abs_pos).length() <= SOLAR_SYSTEM_MAX_SIZE * 2:
+					if (this_chunk_star_pos - solarsystem_abs_pos).length() <= SOLAR_SYSTEM_MAX_SIZE * 4:
 						can_generate = false
 						break
 					
 	if can_generate:
 		var solar_system = solar_system_scene.instantiate()
-		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets)
+		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets,SOLAR_SYSTEM_MAX_SIZE,chunk_seed)
 		get_parent().add_child(solar_system, true)
 	
 		generated_chunks[chunk_coord] = solarsystem_abs_pos
