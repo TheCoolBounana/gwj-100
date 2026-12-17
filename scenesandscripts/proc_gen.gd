@@ -1,5 +1,68 @@
 extends Node
 
+const SEED = 500
 
-func generate_chunk(x:int, y:int):
-	pass
+const SOLAR_SYSTEM_MAX_SIZE = 2000
+const CHUNK_SIZE = 2000
+
+const PLANET_COUNT_MIN = 2
+const PLANET_COUNT_MAX = 8
+
+var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
+
+var generated_chunks = {}
+
+func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
+	print(x_chunk_coord,y_chunk_coord)
+	
+	var chunk_rng = RandomNumberGenerator.new()
+	chunk_rng.seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
+	
+	var planet_pos_x = chunk_rng.randi_range(0,CHUNK_SIZE)
+	var planet_pos_y = chunk_rng.randi_range(0,CHUNK_SIZE)
+	var number_planets = chunk_rng.randi_range(PLANET_COUNT_MIN,PLANET_COUNT_MAX)
+	
+	var chunk_coord = Vector2(x_chunk_coord,y_chunk_coord)
+	var chunk_abs_pos = chunk_coord * CHUNK_SIZE
+	
+	var chunk_solarsystem_pos = Vector2(planet_pos_x, planet_pos_y)
+	var solarsystem_abs_pos = chunk_abs_pos + chunk_solarsystem_pos
+	var can_generate = true
+	
+	for i in 3:
+		for j in 3:
+			var x = i - 1
+			var y = j - 1
+			
+			if i != 0 or j != 0:
+				var coords = Vector2(x,y)
+				
+				if generated_chunks.has(coords) and generated_chunks[coords] != null:
+					var this_chunk_star_pos = generated_chunks[coords]
+				
+					if (this_chunk_star_pos - solarsystem_abs_pos).length() <= SOLAR_SYSTEM_MAX_SIZE * 2:
+						can_generate = false
+						break
+					
+	if can_generate:
+		var solar_system = solar_system_scene.instantiate()
+		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets)
+		get_parent().add_child(solar_system, true)
+	
+		generated_chunks[chunk_coord] = solarsystem_abs_pos
+	else:
+		generated_chunks[chunk_coord] = null
+	
+func _process(_delta: float) -> void:
+	var player_pos = $"../char".position
+	var current_chunk_pos = Vector2(floor(player_pos.x / CHUNK_SIZE), floor(player_pos.y / CHUNK_SIZE))
+	
+	for i in 3:
+		for j in 3:
+			var x = i - 1
+			var y = j - 1
+			
+			var target_chunk_pos = current_chunk_pos + Vector2(x, y)
+			
+			if not generated_chunks.has(target_chunk_pos):
+				generate_chunk(target_chunk_pos.x, target_chunk_pos.y)

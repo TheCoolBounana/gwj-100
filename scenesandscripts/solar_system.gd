@@ -53,11 +53,12 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int):
 		
 		planet.orbit_center = star_pos
 		planet.orbit_radius = current_orbit_radius # orbit_radius
-		planet.orbit_speed = orbit_speed
+		#planet.orbit_speed = orbit_speed
 		planet.position = Vector2.from_angle(randf() * TAU) * current_orbit_radius # place the planets at a random angle
 		
 		planet.initialize(planet_radius,planet_atmosphere_radius,planet_sprite,planet_color)
 		add_child(planet)
 
 func _ready():
-	spawn_solar_system(Vector2(500,500),10)
+	pass
+	#spawn_solar_system(Vector2(500,500),10)
