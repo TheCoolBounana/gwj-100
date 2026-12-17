@@ -21,6 +21,16 @@ const COUNTERCLOCKWISE_ORBIT_CHANCE = 0.25
 
 const PLANET_TEXTURE_AMT = 9
 
+const STAR_COLORS = [
+	Color(0.757, 0.79, 0.395, 1.0),
+	Color(0.224, 0.7, 0.414, 1.0),
+	Color(0.185, 0.564, 0.74, 1.0),
+	Color(0.97, 0.241, 0.175, 1.0),
+	Color(0.66, 0.521, 0.066, 1.0),
+	Color(0.77, 0.743, 0.655, 1.0)
+]
+
+
 ##############################################
 
 var star_scene = preload("res://scenesandscripts/star.tscn")
@@ -36,7 +46,7 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 	var star_radius = rng.randi_range(STAR_RADIUS_MIN,STAR_RADIUS_MAX)
 	var star_atmosphere_radius = star_radius + rng.randi_range(STAR_ATMOSPHERE_MIN,STAR_ATMOSPHERE_MAX)
 	
-	star.initialize(star_radius,star_atmosphere_radius,Color.ORANGE)
+	star.initialize(star_radius,star_atmosphere_radius,STAR_COLORS.pick_random())
 	
 	add_child(star)
 	

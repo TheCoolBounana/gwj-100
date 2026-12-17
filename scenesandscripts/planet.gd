@@ -2,7 +2,7 @@ extends Attractable
 
 var orbit_center: Vector2 = Vector2.ZERO #please be editable from the other script
 var orbit_radius: int = 0
-var orbit_speed = 0.025 # positive values go clockwise, negative go counterclockwise
+var orbit_speed = 0.05 # positive values go clockwise, negative go counterclockwise
 
 func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color):
 	mass = planet_radius * 0.5
@@ -18,7 +18,7 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	const weird_scaling_factor = 1/sqrt(2)
 	var size_ratio = ((atmosphere_radius as float - planet_radius) / atmosphere_radius as float)*weird_scaling_factor
 	
-	var color_array = PackedColorArray([Color(0,0,0, 0),Color(color_rgb,0.3),Color(color_rgb,0.4),Color(color_rgb,0)])
+	var color_array = PackedColorArray([Color(color_rgb,0.1),Color(color_rgb,0.3),Color(color_rgb,0.4),Color(color_rgb,0)])
 	var offsets = PackedFloat32Array([0,size_ratio - 0.01,size_ratio,weird_scaling_factor])
 	
 	$sprite.modulate = color_rgb

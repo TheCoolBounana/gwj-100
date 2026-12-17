@@ -25,6 +25,10 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="GWJ100"
 
+[global_group]
+
+planet=""
+
 [gui]
 
 common/auto_focus_strategy=1

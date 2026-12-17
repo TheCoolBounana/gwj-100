@@ -42,7 +42,7 @@ texture_filter = 1
 texture_repeat = 1
 texture = SubResource("CompressedTexture2D_cv3wj")
 
-[node name="attraction_radius" type="Area2D" parent="." unique_id=1453744060]
+[node name="attraction_radius" type="Area2D" parent="." unique_id=1453744060 groups=["planet"]]
 collision_layer = 0
 collision_mask = 6
 

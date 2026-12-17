@@ -12,9 +12,9 @@ func _process(d: float) -> void:
 	
 	
 	if near_star:
-		fade(d, $"03", 20.0)
+		fade(d, $"03", 180.0)
 	else:
-		fade(d, $"03", -1.0)
+		fade(d, $"03", -120.0)
 
 
 func fade(delta: float, who: AudioStreamPlayer, how_much: float, maximum: float=0.0):
