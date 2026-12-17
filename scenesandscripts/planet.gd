@@ -31,7 +31,7 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	var texture_size = $sprite.texture.get_size()
 	$sprite.scale = Vector2(planet_radius / texture_size.x, planet_radius / texture_size.y) * 2
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var relative_pos = orbit_center - position
 	var velocity_vector = Vector2(relative_pos.y,-relative_pos.x).normalized() * orbit_speed
 	velocity = velocity_vector

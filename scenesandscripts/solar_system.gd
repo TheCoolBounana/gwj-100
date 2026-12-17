@@ -7,8 +7,8 @@ const STAR_RADIUS_MAX = 250
 const STAR_ATMOSPHERE_MIN = 50 #unlike star.gd, this does not take into account the radius of the star itself
 const STAR_ATMOSPHERE_MAX = 150
 
-const PLANET_RADIUS_MIN = 30
-const PLANET_RADIUS_MAX = 100
+const PLANET_RADIUS_MIN = 32
+const PLANET_RADIUS_MAX = 96
 const PLANET_ATMOSPHERE_MIN = 20
 const PLANET_ATMOSPHERE_MAX = 80
 const PLANET_ORBIT_GAP_MIN = 250

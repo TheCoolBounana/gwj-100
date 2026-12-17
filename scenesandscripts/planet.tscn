@@ -24,6 +24,7 @@ load_path = "res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1
 [node name="Planet" type="CharacterBody2D" unique_id=1682384458]
 collision_layer = 2
 collision_mask = 3
+platform_on_leave = 2
 script = ExtResource("1_eol05")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767245375]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0imvl2yysa1q"]
+
+[ext_resource type="Script" uid="uid://cpyocdhqw8n02" path="res://scenesandscripts/bg_star.gd" id="1_xsk27"]
+[ext_resource type="Texture2D" uid="uid://dojw4fpusnlrj" path="res://sprites/bgstartextures/0.png" id="2_i34lo"]
+
+[sub_resource type="Gradient" id="Gradient_i34lo"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i34lo"]
+gradient = SubResource("Gradient_i34lo")
+fill = 1
+fill_from = Vector2(0.52597404, 0.53896105)
+fill_to = Vector2(0.85714287, 0.7694805)
+
+[node name="bg_star" type="Node2D" unique_id=1151847978]
+script = ExtResource("1_xsk27")
+
+[node name="light" type="PointLight2D" parent="." unique_id=2124218948]
+color = Color(1, 1, 0.6, 1)
+texture = SubResource("GradientTexture2D_i34lo")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1234920823]
+modulate = Color(1, 0.9411765, 0.5372549, 1)
+texture = ExtResource("2_i34lo")
