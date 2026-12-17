@@ -24,12 +24,15 @@ const COUNTERCLOCKWISE_ORBIT_CHANCE = 0.25
 var star_scene = preload("res://scenesandscripts/star.tscn")
 var planet_scene = preload("res://scenesandscripts/planet.tscn")
 
-func spawn_solar_system(star_pos: Vector2, number_planets: int):
+func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, random_seed: int):
+	var rng = RandomNumberGenerator.new()
+	rng.seed = random_seed
+	
 	var star = star_scene.instantiate()
 	star.position = star_pos
 	
-	var star_radius = randi_range(STAR_RADIUS_MIN,STAR_RADIUS_MAX)
-	var star_atmosphere_radius = star_radius + randi_range(STAR_ATMOSPHERE_MIN,STAR_ATMOSPHERE_MAX)
+	var star_radius = rng.randi_range(STAR_RADIUS_MIN,STAR_RADIUS_MAX)
+	var star_atmosphere_radius = star_radius + rng.randi_range(STAR_ATMOSPHERE_MIN,STAR_ATMOSPHERE_MAX)
 	
 	star.initialize(star_radius,star_atmosphere_radius,Color.ORANGE)
 	
@@ -38,23 +41,26 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int):
 	var current_orbit_radius = star_radius
 	
 	for i in number_planets: 
+		current_orbit_radius += rng.randi_range(PLANET_ORBIT_GAP_MIN,PLANET_ORBIT_GAP_MAX)
+		
+		if current_orbit_radius > max_size:
+			break
+		
 		var planet = planet_scene.instantiate()
 		
-		current_orbit_radius += randi_range(PLANET_ORBIT_GAP_MIN,PLANET_ORBIT_GAP_MAX)
-		
-		var planet_radius = randi_range(PLANET_RADIUS_MIN,PLANET_RADIUS_MAX)
-		var planet_atmosphere_radius = planet_radius + randi_range(PLANET_ATMOSPHERE_MIN,PLANET_ATMOSPHERE_MAX)
+		var planet_radius = rng.randi_range(PLANET_RADIUS_MIN,PLANET_RADIUS_MAX)
+		var planet_atmosphere_radius = planet_radius + rng.randi_range(PLANET_ATMOSPHERE_MIN,PLANET_ATMOSPHERE_MAX)
 		var planet_sprite = "test_planet.png" #todo: random textures for each planet with corresponding color
 		var planet_color = Color.SADDLE_BROWN
 		
-		var orbit_speed = randi_range(ORBIT_SPEED_MIN,ORBIT_SPEED_MAX)
-		if randf() < COUNTERCLOCKWISE_ORBIT_CHANCE:
+		var orbit_speed = rng.randi_range(ORBIT_SPEED_MIN,ORBIT_SPEED_MAX)
+		if rng.randf() < COUNTERCLOCKWISE_ORBIT_CHANCE:
 			orbit_speed = -orbit_speed
 		
 		planet.orbit_center = star_pos
 		planet.orbit_radius = current_orbit_radius # orbit_radius
 		#planet.orbit_speed = orbit_speed
-		planet.position = Vector2.from_angle(randf() * TAU) * current_orbit_radius # place the planets at a random angle
+		planet.position = star_pos + Vector2.from_angle(rng.randf() * TAU) * current_orbit_radius # place the planets at a random angle
 		
 		planet.initialize(planet_radius,planet_atmosphere_radius,planet_sprite,planet_color)
 		add_child(planet)

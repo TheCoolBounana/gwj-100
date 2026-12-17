@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cv3y84ru64h78"]
+
+[ext_resource type="PackedScene" uid="uid://btg0ja3kce2l0" path="res://scenesandscripts/char.tscn" id="1_vs8qi"]
+[ext_resource type="Script" uid="uid://b7s8t8gvat65s" path="res://scenesandscripts/bg_stars.gd" id="3_d4u7p"]
+[ext_resource type="Script" uid="uid://bp1oknkquuhy6" path="res://scenesandscripts/proc_gen.gd" id="4_fmoa6"]
+
+[node name="Main" type="Node2D" unique_id=601820186]
+
+[node name="char" parent="." unique_id=865342876 instance=ExtResource("1_vs8qi")]
+position = Vector2(1120, 392)
+
+[node name="Camera2D" type="Camera2D" parent="char" unique_id=382623700]
+
+[node name="bg_stars_1" type="Parallax2D" parent="." unique_id=1250073203]
+modulate = Color(1.2506272, 1.2506272, 1.2506272, 1)
+z_index = -5
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(2560, 1024)
+repeat_times = 4
+script = ExtResource("3_d4u7p")
+star_amount = 800
+
+[node name="bg_stars_2" type="Parallax2D" parent="." unique_id=1187216271]
+modulate = Color(1, 1, 1, 0.528)
+z_index = -5
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(2560, 1024)
+repeat_times = 4
+script = ExtResource("3_d4u7p")
+star_amount = 900
+
+[node name="bg_stars_3" type="Parallax2D" parent="." unique_id=425824806]
+modulate = Color(1, 1, 1, 0.224)
+z_index = -5
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(2560, 1024)
+repeat_times = 4
+script = ExtResource("3_d4u7p")
+star_amount = 600
+
+[node name="bg_stars_4" type="Parallax2D" parent="." unique_id=1295487880]
+modulate = Color(1, 1, 1, 0.224)
+z_index = -5
+scroll_scale = Vector2(0.01, 0.01)
+repeat_size = Vector2(2560, 1024)
+repeat_times = 4
+script = ExtResource("3_d4u7p")
+star_amount = 700
+star_scale = 0.3
+
+[node name="bg" type="CanvasLayer" parent="." unique_id=1147257599]
+layer = -1
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=1661854062]
+layer = 100
+
+[node name="ProcGen" type="Node" parent="." unique_id=2101356031]
+script = ExtResource("4_fmoa6")
