@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi37wkvpcf71f" path="res://jetpack.gd" id="1_ol6xp"]
 [ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="2_5t0jo"]
+[ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="3_5t0jo"]
 
 [sub_resource type="Gradient" id="Gradient_p6glh"]
 offsets = PackedFloat32Array(0, 0.36212623, 1)
@@ -67,6 +68,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oog4l"]
 size = Vector2(12, 12)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ol6xp"]
+size = Vector2(8, 8)
+
 [node name="jetpack" type="CharacterBody2D" unique_id=1344680079]
 collision_layer = 0
 collision_mask = 0
@@ -106,3 +110,15 @@ animation = &"fire"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1253364169]
 shape = SubResource("RectangleShape2D_oog4l")
+
+[node name="equip_area" type="Area2D" parent="." unique_id=1318032626]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="equip_area" unique_id=1387417432]
+shape = SubResource("RectangleShape2D_ol6xp")
+
+[node name="jetpack_boost" type="AudioStreamPlayer2D" parent="." unique_id=1231165171]
+stream = ExtResource("3_5t0jo")
+autoplay = true
+
+[connection signal="body_entered" from="equip_area" to="." method="_on_equip_area_body_entered"]

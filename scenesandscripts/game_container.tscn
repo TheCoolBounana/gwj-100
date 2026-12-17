@@ -10,6 +10,7 @@ scale = Vector2(4, 4)
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=859522537]
 handle_input_locally = false
+audio_listener_enable_2d = true
 size = Vector2i(320, 256)
 render_target_update_mode = 4
 

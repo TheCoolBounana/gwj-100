@@ -1,6 +1,8 @@
 extends Attractable
 
 
+var juice = 51 + randi() % 50
+var juice_depletion_speed = 0.5
 var boosting = false
 
 var friction = 0.99
@@ -23,9 +25,17 @@ func _process(_delta: float) -> void:
 	dir = Vector2.from_angle(lerp_angle(dir.angle(), lerp_to.angle(), 0.03))
 	
 	if boosting:
+		juice -= juice_depletion_speed * _delta
+		
+		$jetpack_boost.volume_db = -20.0
+		$jetpack_boost.pitch_scale = max(abs(velocity.x), abs(velocity.y))/speed / 0.5 + 0.5
+		
 		$jetpack.play("fire")
 		#velocity += dir * accel
 	else:
+		
+		$jetpack_boost.volume_db -= _delta * 80.0
+		
 		$jetpack.play("normal")
 	
 	velocity *= friction
@@ -43,3 +53,10 @@ func lil_boost():
 	lerp_to = Vector2(randf()-0.5, randf()-0.5).normalized()
 	await get_tree().create_timer(randf()*0.5).timeout
 	boosting = false
+
+
+func _on_equip_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("char"):
+		body.has_jetpack = true
+		body.jetpack_juice = juice
+		queue_free()

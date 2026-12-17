@@ -28,6 +28,8 @@ project/assembly_name="GWJ100"
 [global_group]
 
 planet=""
+char=""
+star=""
 
 [gui]
 

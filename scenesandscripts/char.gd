@@ -1,7 +1,11 @@
 extends Attractable
 
+##gameplay constants##
+const jetpack_depletion_speed = 1.0
+
 ##gameplay variables##
-var has_jetpack = true
+var jetpack_juice = 100.0
+var has_jetpack = false
 var jetpack_is_boosting = false
 
 ##MOVEMENT CONSTANTS##
@@ -23,6 +27,8 @@ func _ready() -> void:
 	mass = 0.5
 
 func _physics_process(_delta: float) -> void:
+	get_node("../ui/juice").value = jetpack_juice
+	
 	
 	input_dir = Input.get_vector(
 		"left", "right",
@@ -49,6 +55,7 @@ func _physics_process(_delta: float) -> void:
 	#movement
 	if has_jetpack:
 		if Input.is_action_pressed("boost"):
+			jetpack_juice -= jetpack_depletion_speed * _delta
 			
 			$jetpack_boost.volume_db = -20.0
 			$jetpack_boost.pitch_scale = max(abs(velocity.x), abs(velocity.y))/jetpack_speed / 0.5 + 0.5
@@ -74,8 +81,9 @@ func _physics_process(_delta: float) -> void:
 			var n_jetpack = preload("res://jetpack.tscn").instantiate()
 			
 			get_parent().add_child(n_jetpack, true)
-			n_jetpack.global_position = global_position
-			n_jetpack.velocity = input_dir * throw_boost
+			n_jetpack.global_position = global_position + input_dir * throw_boost
+			n_jetpack.velocity = input_dir * throw_boost + velocity
+			n_jetpack.juice = jetpack_juice
 			velocity = -input_dir * throw_boost
 			
 	
@@ -92,8 +100,8 @@ func _physics_process(_delta: float) -> void:
 		if input_dir != Vector2.ZERO:
 			if $sprite.animation != "to_fly":
 				$sprite.play("to_fly")
-			if $sprite.frame == 0:
-				$sprite.playing = true
+			if $sprite.frame == 0 and !$sprite.is_playing():
+				$sprite.play()
 		#else:
 		#	if $sprite.animation == "to_fly":
 		#		$sprite.play("swim")

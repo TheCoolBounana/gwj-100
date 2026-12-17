@@ -139,7 +139,7 @@ color_ramp = SubResource("GradientTexture1D_prgex")
 [sub_resource type="CircleShape2D" id="CircleShape2D_3u3jc"]
 radius = 768.0
 
-[node name="char" type="CharacterBody2D" unique_id=154296168]
+[node name="char" type="CharacterBody2D" unique_id=154296168 groups=["char"]]
 script = ExtResource("1_vourw")
 metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
 
@@ -206,3 +206,5 @@ shape = SubResource("CircleShape2D_3u3jc")
 stream = ExtResource("5_ja5xy")
 volume_db = -80.0
 autoplay = true
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1638060831]
