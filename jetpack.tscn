@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cc2okgsft0jh3"]
+
+[ext_resource type="Script" uid="uid://bi37wkvpcf71f" path="res://jetpack.gd" id="1_ol6xp"]
+[ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="2_5t0jo"]
+
+[sub_resource type="Gradient" id="Gradient_p6glh"]
+offsets = PackedFloat32Array(0, 0.36212623, 1)
+colors = PackedColorArray(0.94509804, 0.39215687, 0.12156863, 1, 0.9647059, 0.96862745, 0.4392157, 1, 0.8346143, 0.8346143, 0.8346143, 0.19607843)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ja5xy"]
+gradient = SubResource("Gradient_p6glh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hr2wk"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_ja5xy")
+
+[sub_resource type="Gradient" id="Gradient_ja5xy"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n5ly5"]
+gradient = SubResource("Gradient_ja5xy")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.49786323, 0.5106838)
+fill_to = Vector2(0.99572647, 0.525641)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dohfe"]
+atlas = ExtResource("2_5t0jo")
+region = Rect2(16, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bospi"]
+atlas = ExtResource("2_5t0jo")
+region = Rect2(32, 0, 16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja5xy"]
+atlas = ExtResource("2_5t0jo")
+region = Rect2(0, 0, 16, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hikdy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dohfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bospi")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja5xy")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oog4l"]
+size = Vector2(12, 12)
+
+[node name="jetpack" type="CharacterBody2D" unique_id=1344680079]
+script = ExtResource("1_ol6xp")
+metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
+
+[node name="fx" type="Node2D" parent="." unique_id=513022446]
+position = Vector2(0, 1.5)
+
+[node name="Lparticles" type="GPUParticles2D" parent="fx" unique_id=629792542]
+position = Vector2(-4, 7)
+process_material = SubResource("ParticleProcessMaterial_hr2wk")
+
+[node name="Rparticles" type="GPUParticles2D" parent="fx" unique_id=1576596548]
+position = Vector2(4, 7)
+process_material = SubResource("ParticleProcessMaterial_hr2wk")
+
+[node name="lights" type="Node2D" parent="fx" unique_id=1605421548]
+visible = false
+
+[node name="Llight" type="PointLight2D" parent="fx/lights" unique_id=2063955454]
+position = Vector2(4, 7)
+energy = 4.0
+texture = SubResource("GradientTexture2D_n5ly5")
+
+[node name="Rlight" type="PointLight2D" parent="fx/lights" unique_id=2072909177]
+position = Vector2(-4, 7)
+energy = 4.0
+texture = SubResource("GradientTexture2D_n5ly5")
+
+[node name="jetpack" type="AnimatedSprite2D" parent="." unique_id=603547731]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 1.5)
+sprite_frames = SubResource("SpriteFrames_hikdy")
+animation = &"fire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1253364169]
+shape = SubResource("RectangleShape2D_oog4l")

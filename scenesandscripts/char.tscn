@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://mdsws62hmvl7" path="res://sprites/char.png" id="1_rw63m"]
 [ext_resource type="Script" uid="uid://bwchndhtum8mp" path="res://scenesandscripts/char.gd" id="1_vourw"]
 [ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="3_3u3jc"]
+[ext_resource type="Texture2D" uid="uid://dqmx7wu67035u" path="res://sprites/straps.png" id="4_prgex"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
 atlas = ExtResource("1_rw63m")
@@ -134,14 +135,19 @@ initial_velocity_max = 2.0
 gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_prgex")
 
-[node name="char" type="CharacterBody2D" unique_id=865342876]
-collision_mask = 3
+[sub_resource type="CircleShape2D" id="CircleShape2D_3u3jc"]
+radius = 512.0
+
+[node name="char" type="CharacterBody2D" unique_id=154296168]
 script = ExtResource("1_vourw")
+metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=593202546]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uq7ok")
 animation = &"to_fly"
+frame = 1
+frame_progress = 1.0
 
 [node name="fx" type="Node2D" parent="sprite" unique_id=1281979387]
 position = Vector2(0, 1.5)
@@ -174,6 +180,12 @@ position = Vector2(0, 1.5)
 sprite_frames = SubResource("SpriteFrames_vourw")
 animation = &"fire"
 
+[node name="jetpack_straps" type="Sprite2D" parent="sprite/jetpack" unique_id=2134189789]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -1.5)
+texture = ExtResource("4_prgex")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833538101]
 shape = SubResource("RectangleShape2D_ja5xy")
 
@@ -181,3 +193,10 @@ shape = SubResource("RectangleShape2D_ja5xy")
 z_index = -1
 amount = 2
 process_material = SubResource("ParticleProcessMaterial_3u3jc")
+
+[node name="attraction_radius" type="Area2D" parent="." unique_id=915241464]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attraction_radius" unique_id=573731358]
+shape = SubResource("CircleShape2D_3u3jc")

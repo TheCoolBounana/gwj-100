@@ -34,9 +34,12 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xsk27"]
+resource_local_to_scene = true
 
-[node name="Star" type="CharacterBody2D" unique_id=1005276828]
+[node name="Star" type="CharacterBody2D" unique_id=718318890]
+collision_layer = 4
 script = ExtResource("1_46ao5")
+metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
 
 [node name="AtmosphereLayer" type="Sprite2D" parent="." unique_id=2055906063]
 texture = SubResource("GradientTexture2D_bq7q8")
@@ -52,4 +55,3 @@ texture = SubResource("GradientTexture2D_w14fj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126119810]
 shape = SubResource("CircleShape2D_xsk27")
-disabled = true

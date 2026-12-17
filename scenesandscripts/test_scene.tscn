@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://mbuoeja86xbf"]
+
+[ext_resource type="PackedScene" uid="uid://m4xrgndt1og5" path="res://scenesandscripts/attractable.tscn" id="1_30y24"]
+[ext_resource type="Texture2D" uid="uid://dknq23fvlbe73" path="res://sprites/planettextures/test_planet.png" id="2_cjy68"]
+
+[node name="test_scene" type="Node2D" unique_id=456833984]
+
+[node name="attractable" parent="." unique_id=129830023 instance=ExtResource("1_30y24")]
+position = Vector2(98, 125)
+
+[node name="asdf" type="Sprite2D" parent="attractable" unique_id=199777610]
+texture = ExtResource("2_cjy68")
+
+[node name="attractable2" parent="." unique_id=1076909909 instance=ExtResource("1_30y24")]
+position = Vector2(355, 246)
+
+[node name="asdf" type="Sprite2D" parent="attractable2" unique_id=1802886855]
+texture = ExtResource("2_cjy68")
+
+[node name="attractable3" parent="." unique_id=2064794567 instance=ExtResource("1_30y24")]
+position = Vector2(171, 318)
+mass = 1000.0
+
+[node name="asdf" type="Sprite2D" parent="attractable3" unique_id=382023444]
+texture = ExtResource("2_cjy68")

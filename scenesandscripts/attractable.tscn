@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://m4xrgndt1og5"]
+
+[ext_resource type="Script" uid="uid://c0w7xsnhhluw7" path="res://attractable.gd" id="1_7vfdt"]
+
+[node name="attractable" type="CharacterBody2D" unique_id=129830023]
+script = ExtResource("1_7vfdt")

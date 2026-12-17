@@ -1,10 +1,11 @@
-extends CharacterBody2D
+extends attractable
 
 var orbit_center: Vector2 = Vector2.ZERO #please be editable from the other script
 var orbit_radius: int = 0
-var orbit_speed: int = 0 # positive values go clockwise, negative go counterclockwise
+var orbit_speed = 0.1 # positive values go clockwise, negative go counterclockwise
 
 func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color):
+	mass = planet_radius * 2
 	$CollisionShape2D.shape.radius = planet_radius
 	
 	$AtmosphereLayer.texture.width = atmosphere_radius * 2
@@ -31,9 +32,15 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	var texture_size = $sprite.texture.get_size()
 	$sprite.scale = Vector2(planet_radius / texture_size.x, planet_radius / texture_size.y) * 2
 
-func _physics_process(_delta: float) -> void:
+	
 	var relative_pos = orbit_center - position
-	var velocity_vector = Vector2(relative_pos.y,-relative_pos.x).normalized() * orbit_speed
+	var velocity_vector = Vector2(relative_pos.y,-relative_pos.x).normalized() * orbit_radius * orbit_speed
 	velocity = velocity_vector
+
+func _physics_process(_delta: float) -> void:
+	
+	for body in $attraction_radius.get_overlapping_bodies():
+		if body is attractable and body != self:
+			velocity += get_attraction_velocity_to(body) * orbit_speed
 	
 	move_and_slide()

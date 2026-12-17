@@ -1,10 +1,14 @@
-extends CharacterBody2D
+extends attractable
 
 # todo: kill player
+var atmosphere_multi = 4
 
 func initialize(star_radius: int, atmosphere_radius: int, color_rgb: Color):
-	$AtmosphereLayer.texture.width = atmosphere_radius * 2
-	$AtmosphereLayer.texture.height = atmosphere_radius * 2
+	mass = star_radius * 20000
+	$CollisionShape2D.shape.radius = star_radius
+	
+	$AtmosphereLayer.scale = Vector2.ONE * atmosphere_radius * 2 * atmosphere_multi/$AtmosphereLayer.texture.width
+	#$AtmosphereLayer.texture.height = atmosphere_radius * 2
 	
 	$CoreLayer.texture.width = star_radius * 2
 	$CoreLayer.texture.height = star_radius * 2
