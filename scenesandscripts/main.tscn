@@ -2,7 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://btg0ja3kce2l0" path="res://scenesandscripts/char.tscn" id="1_vs8qi"]
 [ext_resource type="Script" uid="uid://b7s8t8gvat65s" path="res://scenesandscripts/bg_stars.gd" id="3_d4u7p"]
+[ext_resource type="AudioStream" uid="uid://oveiy2gefqfl" path="res://sounds/music/01.wav" id="4_2ugc4"]
 [ext_resource type="Script" uid="uid://bp1oknkquuhy6" path="res://scenesandscripts/proc_gen.gd" id="4_fmoa6"]
+[ext_resource type="Script" uid="uid://moevcahvrgjq" path="res://scenesandscripts/music.gd" id="4_r6vai"]
+[ext_resource type="AudioStream" uid="uid://yig3cf250w1v" path="res://sounds/music/02.wav" id="5_r6vai"]
+[ext_resource type="AudioStream" uid="uid://bsyx3r7501r7i" path="res://sounds/music/03.wav" id="6_dkvj6"]
+[ext_resource type="AudioStream" uid="uid://cmxu7m3pgrkqs" path="res://sounds/music/04.wav" id="7_sbvr1"]
 
 [node name="Main" type="Node2D" unique_id=601820186]
 
@@ -56,3 +61,25 @@ layer = 100
 
 [node name="ProcGen" type="Node" parent="." unique_id=2101356031]
 script = ExtResource("4_fmoa6")
+
+[node name="music" type="Node" parent="." unique_id=608437362]
+script = ExtResource("4_r6vai")
+
+[node name="01" type="AudioStreamPlayer" parent="music" unique_id=807091221]
+stream = ExtResource("4_2ugc4")
+autoplay = true
+
+[node name="02" type="AudioStreamPlayer" parent="music" unique_id=201649847]
+stream = ExtResource("5_r6vai")
+volume_db = -80.0
+autoplay = true
+
+[node name="03" type="AudioStreamPlayer" parent="music" unique_id=955795642]
+stream = ExtResource("6_dkvj6")
+volume_db = -80.0
+autoplay = true
+
+[node name="04" type="AudioStreamPlayer" parent="music" unique_id=855066008]
+stream = ExtResource("7_sbvr1")
+volume_db = -80.0
+autoplay = true

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bwchndhtum8mp" path="res://scenesandscripts/char.gd" id="1_vourw"]
 [ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="3_3u3jc"]
 [ext_resource type="Texture2D" uid="uid://dqmx7wu67035u" path="res://sprites/straps.png" id="4_prgex"]
+[ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="5_ja5xy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
 atlas = ExtResource("1_rw63m")
@@ -136,7 +137,7 @@ gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_prgex")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3u3jc"]
-radius = 512.0
+radius = 768.0
 
 [node name="char" type="CharacterBody2D" unique_id=154296168]
 script = ExtResource("1_vourw")
@@ -200,3 +201,8 @@ collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attraction_radius" unique_id=573731358]
 shape = SubResource("CircleShape2D_3u3jc")
+
+[node name="jetpack_boost" type="AudioStreamPlayer" parent="." unique_id=887522838]
+stream = ExtResource("5_ja5xy")
+volume_db = -80.0
+autoplay = true

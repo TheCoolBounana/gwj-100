@@ -1,4 +1,4 @@
-extends attractable
+extends Attractable
 
 # todo: kill player
 var atmosphere_multi = 4

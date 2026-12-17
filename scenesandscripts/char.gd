@@ -1,4 +1,4 @@
-extends attractable
+extends Attractable
 
 ##gameplay variables##
 var has_jetpack = true
@@ -8,6 +8,7 @@ var jetpack_is_boosting = false
 const jetpack_speed = 120
 const jetpack_accel = 2
 const normal_speed = 1
+const throw_boost = 15
 
 ##movement variables##
 var input_dir = Vector2.ZERO
@@ -15,7 +16,8 @@ var dir = Vector2.UP
 #var dir_angle = 0
 var dir_smoothing_weight = 0.1
 
-var rng = RandomNumberGenerator.new()
+#music variables vvv
+var mus_is_near_star = false
 
 func _ready() -> void:
 	mass = 0.5
@@ -35,20 +37,30 @@ func _physics_process(_delta: float) -> void:
 	
 	#Physics vvvv
 	#attraction to planets and stuff
+	mus_is_near_star = false
 	for body in $attraction_radius.get_overlapping_bodies():
-		if body is attractable and body != self:
-			print("char is hitting", body.name)
+		if body is Attractable and body != self:
+			if body.is_in_group("star"):
+				print("near a star!")
+				mus_is_near_star = true
+			#print("char is hitting", body.name)
 			velocity += get_attraction_velocity_to(body)
 	
 	#movement
 	if has_jetpack:
 		if Input.is_action_pressed("boost"):
+			
+			$jetpack_boost.volume_db = -20.0
+			$jetpack_boost.pitch_scale = max(abs(velocity.x), abs(velocity.y))/jetpack_speed / 0.5 + 0.5
+			
 			jetpack_is_boosting = true
 			$sprite/jetpack.play("fire")
 			if velocity != input_dir * jetpack_speed:
 				velocity += input_dir * jetpack_accel
 		else:
 			jetpack_is_boosting = false
+			
+			$jetpack_boost.volume_db -= _delta * 80.0
 			$sprite/jetpack.play("normal")
 	else:
 		jetpack_is_boosting = false
@@ -59,6 +71,12 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("throw"):
 		if has_jetpack:
 			has_jetpack = false
+			var n_jetpack = preload("res://jetpack.tscn").instantiate()
+			
+			get_parent().add_child(n_jetpack, true)
+			n_jetpack.global_position = global_position
+			n_jetpack.velocity = input_dir * throw_boost
+			velocity = -input_dir * throw_boost
 			
 	
 	$sprite/fx/lights.visible = jetpack_is_boosting

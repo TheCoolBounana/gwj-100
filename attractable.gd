@@ -1,7 +1,7 @@
 @icon("res://sprites/planettextures/test_planet.png")
 
 extends CharacterBody2D
-class_name attractable
+class_name Attractable
 
 
 
@@ -18,7 +18,7 @@ const G = 6.6 * pow(10, -10)
 #	
 #	move_and_slide()
 
-func get_attraction_velocity_to(a: attractable):
+func get_attraction_velocity_to(a: Attractable):
 	var att = a.global_position - global_position
 	
 	att *= a.mass

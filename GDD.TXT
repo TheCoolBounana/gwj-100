@@ -63,3 +63,17 @@ Game systems:
 		Shadows of planet types/structures that unlock as the player discovers each one
 
 	- More interesting structures
+	
+	
+	
+	
+!!!TODO!!!
+
+- colored/random planets
+- colored/random textures on stars
+- title screen
+- game over condition/screen
+- win screen
+- jetpack boost bar
+
+- planet platformer...

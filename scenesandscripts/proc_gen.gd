@@ -6,14 +6,14 @@ const SOLAR_SYSTEM_MAX_SIZE = 2000
 const CHUNK_SIZE = 2000
 
 const PLANET_COUNT_MIN = 2
-const PLANET_COUNT_MAX = 8
+const PLANET_COUNT_MAX = 4
 
 var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
 
 var generated_chunks = {}
 
 func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
-	print(x_chunk_coord,y_chunk_coord)
+	print("GENERATING CHUNK: %s" % Vector2(x_chunk_coord, y_chunk_coord))
 	
 	var chunk_rng = RandomNumberGenerator.new()
 	var chunk_seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
@@ -37,19 +37,23 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 			var y = j - 1
 			
 			if i != 0 or j != 0:
-				var coords = Vector2(x,y)
+				var coords = Vector2(x+x_chunk_coord,y+y_chunk_coord)
 				
 				if generated_chunks.has(coords) and generated_chunks[coords] != null:
 					var this_chunk_star_pos = generated_chunks[coords]
-				
-					if (this_chunk_star_pos - solarsystem_abs_pos).length() <= SOLAR_SYSTEM_MAX_SIZE * 4:
+					
+					
+					if abs((this_chunk_star_pos - solarsystem_abs_pos).length()) <= SOLAR_SYSTEM_MAX_SIZE * 4:
+						print("can't gnerate cuz chunk %s has a system too close!" % coords)
 						can_generate = false
 						break
-					
+	
 	if can_generate:
 		var solar_system = solar_system_scene.instantiate()
 		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets,SOLAR_SYSTEM_MAX_SIZE,chunk_seed)
 		get_parent().add_child(solar_system, true)
+		
+		print("	generated a solar system at: %s" % solarsystem_abs_pos)
 	
 		generated_chunks[chunk_coord] = solarsystem_abs_pos
 	else:

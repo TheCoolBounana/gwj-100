@@ -26,6 +26,7 @@ radius = 1024.0
 
 [node name="Planet" type="CharacterBody2D" unique_id=540666400]
 collision_layer = 2
+collision_mask = 0
 platform_on_leave = 2
 script = ExtResource("1_eol05")
 metadata/_custom_type_script = "uid://c0w7xsnhhluw7"

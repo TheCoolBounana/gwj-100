@@ -19,6 +19,8 @@ const ORBIT_SPEED_MAX = 150
 
 const COUNTERCLOCKWISE_ORBIT_CHANCE = 0.25
 
+const PLANET_TEXTURE_AMT = 9
+
 ##############################################
 
 var star_scene = preload("res://scenesandscripts/star.tscn")
@@ -38,7 +40,7 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 	
 	add_child(star)
 	
-	var current_orbit_radius = star_radius
+	var current_orbit_radius = star_radius * 2
 	
 	for i in number_planets: 
 		current_orbit_radius += rng.randi_range(PLANET_ORBIT_GAP_MIN,PLANET_ORBIT_GAP_MAX)
@@ -50,8 +52,8 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 		
 		var planet_radius = rng.randi_range(PLANET_RADIUS_MIN,PLANET_RADIUS_MAX)
 		var planet_atmosphere_radius = planet_radius + rng.randi_range(PLANET_ATMOSPHERE_MIN,PLANET_ATMOSPHERE_MAX)
-		var planet_sprite = "test_planet.png" #todo: random textures for each planet with corresponding color
-		var planet_color = Color.SADDLE_BROWN
+		var planet_sprite = "%s.png" % (randi() % PLANET_TEXTURE_AMT)
+		var planet_color = Color.from_hsv(randf(), randf() * 0.5 + 0.25, randf() * 0.25 + 0.75)
 		
 		var orbit_speed = rng.randi_range(ORBIT_SPEED_MIN,ORBIT_SPEED_MAX)
 		if rng.randf() < COUNTERCLOCKWISE_ORBIT_CHANCE:

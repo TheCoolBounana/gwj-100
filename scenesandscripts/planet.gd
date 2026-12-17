@@ -1,11 +1,11 @@
-extends attractable
+extends Attractable
 
 var orbit_center: Vector2 = Vector2.ZERO #please be editable from the other script
 var orbit_radius: int = 0
-var orbit_speed = 0.1 # positive values go clockwise, negative go counterclockwise
+var orbit_speed = 0.025 # positive values go clockwise, negative go counterclockwise
 
 func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color):
-	mass = planet_radius * 2
+	mass = planet_radius * 0.5
 	$CollisionShape2D.shape.radius = planet_radius
 	
 	$AtmosphereLayer.texture.width = atmosphere_radius * 2
@@ -16,10 +16,12 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	# it seems like circular gradients take 0 from center and 1 from the corner
 	# a point at the orthogonal edges is therefore at 1/sqrt2
 	const weird_scaling_factor = 1/sqrt(2)
-	var size_ratio = ((atmosphere_radius as float - planet_radius) / atmosphere_radius as float) * weird_scaling_factor
+	var size_ratio = ((atmosphere_radius as float - planet_radius) / atmosphere_radius as float)*weird_scaling_factor
 	
-	var color_array = PackedColorArray([Color(0,0,0),Color(0,0,0),Color(color_rgb,0.2),Color(color_rgb,0)])
-	var offsets = PackedFloat32Array([0,size_ratio - 0.01,size_ratio,weird_scaling_factor]) 
+	var color_array = PackedColorArray([Color(0,0,0, 0),Color(color_rgb,0.3),Color(color_rgb,0.4),Color(color_rgb,0)])
+	var offsets = PackedFloat32Array([0,size_ratio - 0.01,size_ratio,weird_scaling_factor])
+	
+	$sprite.modulate = color_rgb
 	
 	gradient.set_offsets(offsets)
 	gradient.set_colors(color_array)
@@ -38,9 +40,8 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	velocity = velocity_vector
 
 func _physics_process(_delta: float) -> void:
-	
 	for body in $attraction_radius.get_overlapping_bodies():
-		if body is attractable and body != self:
+		if body is Attractable and body != self and body.get_parent() == get_parent():
 			velocity += get_attraction_velocity_to(body) * orbit_speed
 	
 	move_and_slide()
