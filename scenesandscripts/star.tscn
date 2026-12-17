@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dexcdcb8pxjv2"]
+
+[ext_resource type="Script" uid="uid://djt56ll3vg8c7" path="res://scenesandscripts/star.gd" id="1_46ao5"]
+
+[sub_resource type="Gradient" id="Gradient_aijna"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bq7q8"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_aijna")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_f3rmt"]
+offsets = PackedFloat32Array(0, 0.8)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c2gop"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_f3rmt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_46ao5"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w14fj"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_46ao5")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[node name="Star" type="CharacterBody2D" unique_id=1005276828]
+script = ExtResource("1_46ao5")
+
+[node name="AtmosphereLayer" type="Sprite2D" parent="." unique_id=2055906063]
+texture = SubResource("GradientTexture2D_bq7q8")
+
+[node name="Glow" type="PointLight2D" parent="." unique_id=2075310398]
+energy = 2.0
+texture = SubResource("GradientTexture2D_c2gop")
+texture_scale = 22.35
+metadata/_edit_lock_ = true
+
+[node name="CoreLayer" type="Sprite2D" parent="." unique_id=993609999]
+texture = SubResource("GradientTexture2D_w14fj")

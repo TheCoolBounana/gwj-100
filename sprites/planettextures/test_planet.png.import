@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dknq23fvlbe73"
-path="res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1a7d.ctex"
+path="res://.godot/imported/test_planet.png-c6fdccc2d715534806392e2e9f3d6e7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/test_planet.png"
-dest_files=["res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1a7d.ctex"]
+source_file="res://sprites/planettextures/test_planet.png"
+dest_files=["res://.godot/imported/test_planet.png-c6fdccc2d715534806392e2e9f3d6e7e.ctex"]
 
 [params]
 

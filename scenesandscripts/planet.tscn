@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://dwo4jnf7pqv4a"]
 
 [ext_resource type="Script" uid="uid://bprjqbdgeyra7" path="res://scenesandscripts/planet.gd" id="1_eol05"]
-[ext_resource type="Shader" uid="uid://dqkouogieugrh" path="res://scenesandscripts/planet.gdshader" id="2_f3rmt"]
-[ext_resource type="Texture2D" uid="uid://dknq23fvlbe73" path="res://sprites/test_planet.png" id="3_f3rmt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fmbbg"]
-radius = 65.06919
+resource_local_to_scene = true
+radius = 64.0
 
-[sub_resource type="Gradient" id="Gradient_f3rmt"]
-offsets = PackedFloat32Array(0, 0.8)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-metadata/_snap_enabled = true
+[sub_resource type="Gradient" id="Gradient_aijna"]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bq7q8"]
-gradient = SubResource("Gradient_f3rmt")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w14fj"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_aijna")
+width = 150
+height = 150
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jk01d"]
-shader = ExtResource("2_f3rmt")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cv3wj"]
+resource_local_to_scene = true
+load_path = "res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1a7d.ctex"
 
 [node name="Planet" type="CharacterBody2D" unique_id=1682384458]
 collision_layer = 2
@@ -29,13 +29,10 @@ script = ExtResource("1_eol05")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767245375]
 shape = SubResource("CircleShape2D_fmbbg")
 
-[node name="glow" type="PointLight2D" parent="." unique_id=1764379510]
-energy = 2.0
-texture = SubResource("GradientTexture2D_bq7q8")
-texture_scale = 4.0
+[node name="AtmosphereLayer" type="Sprite2D" parent="." unique_id=644969385]
+texture = SubResource("GradientTexture2D_w14fj")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2147120572]
 texture_filter = 1
 texture_repeat = 1
-material = SubResource("ShaderMaterial_jk01d")
-texture = ExtResource("3_f3rmt")
+texture = SubResource("CompressedTexture2D_cv3wj")
