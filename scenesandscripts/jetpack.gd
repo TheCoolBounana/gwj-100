@@ -1,5 +1,7 @@
 extends Attractable
 
+# disables lil boosts until it has been picked up once
+var is_initial_state = false
 
 var juice = 100
 var juice_depletion_speed = 0.5
@@ -61,6 +63,9 @@ func _process(_delta: float) -> void:
 	
 
 func lil_boost():
+	if is_initial_state:
+		return
+	
 	boosting = true
 	velocity += dir * speed
 	lerp_to = Vector2(randf()-0.5, randf()-0.5).normalized()
@@ -71,6 +76,8 @@ func lil_boost():
 func _on_equip_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("char"):
 		if not on_pickup_cooldown:
+			is_initial_state = false
+			
 			body.has_jetpack = true
 			body.jetpack_juice = juice
 			queue_free()

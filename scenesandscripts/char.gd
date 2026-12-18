@@ -5,7 +5,7 @@ const jetpack_depletion_speed = 1.0
 
 ##gameplay variables##
 var jetpack_juice = 100.0
-var has_jetpack = true
+var has_jetpack = false
 var jetpack_is_boosting = false
 
 ##MOVEMENT CONSTANTS##

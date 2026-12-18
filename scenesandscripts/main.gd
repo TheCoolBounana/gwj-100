@@ -1,8 +1,10 @@
 extends Node2D
 
 var char_scene = preload("res://scenesandscripts/char.tscn")
+var jetpack_scene = preload("res://scenesandscripts/jetpack.tscn")
 var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
 var death_screen_scene = preload("res://scenesandscripts/death_screen.tscn")
+var tutorial_scene = preload("res://scenesandscripts/tutorial.tscn")
 
 var current_menu_solar_system = null
 var start_button_cooldown = false
@@ -11,6 +13,11 @@ var start_button_cooldown = false
 
 var FADE_COLOR_TRANSPARENT = Color.from_rgba8(20,18,29,0)
 var FADE_COLOR_SOLID = Color.from_rgba8(20,18,29,255)
+
+func show_tutorial(pos, root_pos, tutorial_id):
+	var new_tutorial = tutorial_scene.instantiate()
+	add_child(new_tutorial)
+	new_tutorial.show_tutorial(pos, root_pos, tutorial_id)
 
 func fade_transition(enabled, transition_duration):
 	if enabled:
@@ -37,10 +44,19 @@ func start_game():
 		if current_menu_solar_system:
 			current_menu_solar_system.queue_free()
 			current_menu_solar_system = null
+			
+		show_tutorial(Vector2(0,-80),Vector2.ZERO,0)
+		show_tutorial(Vector2(-90,-10),Vector2.ZERO,1)
 		
 		var playerchar = char_scene.instantiate()
+		var jetpack = jetpack_scene.instantiate()
+		
+		jetpack.is_initial_state = true
+		jetpack.global_position = Vector2(-25,-25)
 		
 		add_child(playerchar)
+		add_child(jetpack)
+		
 		camera.reparent(playerchar)
 		camera.offset = Vector2.ZERO
 		
