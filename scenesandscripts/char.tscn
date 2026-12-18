@@ -139,16 +139,18 @@ color_ramp = SubResource("GradientTexture1D_prgex")
 [sub_resource type="CircleShape2D" id="CircleShape2D_3u3jc"]
 radius = 768.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dohfe"]
+size = Vector2(8, 11)
+
 [node name="char" type="CharacterBody2D" unique_id=154296168 groups=["char"]]
+z_index = 1
 script = ExtResource("1_vourw")
 metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=593202546]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uq7ok")
-animation = &"to_fly"
-frame = 1
-frame_progress = 1.0
+animation = &"to_free"
 
 [node name="fx" type="Node2D" parent="sprite" unique_id=1281979387]
 position = Vector2(0, 1.5)
@@ -202,9 +204,19 @@ collision_mask = 6
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attraction_radius" unique_id=573731358]
 shape = SubResource("CircleShape2D_3u3jc")
 
+[node name="interaction_area" type="Area2D" parent="." unique_id=1855242832]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area" unique_id=1816436563]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_dohfe")
+
 [node name="jetpack_boost" type="AudioStreamPlayer" parent="." unique_id=887522838]
 stream = ExtResource("5_ja5xy")
 volume_db = -80.0
 autoplay = true
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1638060831]
+
+[connection signal="body_entered" from="interaction_area" to="." method="_on_interaction_area_body_entered"]

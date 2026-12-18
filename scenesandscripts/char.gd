@@ -9,12 +9,12 @@ var has_jetpack = true
 var jetpack_is_boosting = false
 
 ##MOVEMENT CONSTANTS##
-const jetpack_speed = 120
+const jetpack_speed = 240
 const jetpack_accel = 2
 const jetpack_deccel = 0.99
 const normal_speed = 0.25
 const normal_speed_boost = 2
-const throw_boost = 15
+const throw_boost = 32
 
 ##movement variables##
 var input_dir = Vector2.ZERO
@@ -25,11 +25,33 @@ var dir_smoothing_weight = 0.1
 #music variables vvv
 var mus_is_near_star = false
 
+var platformer_scene_loaded = false
+var in_platformer_mode = false
+var our_planet = null
+var platformer_char = null
+
+
+
 func _ready() -> void:
 	mass = 0.5
 
 func _physics_process(_delta: float) -> void:
 	get_node("../HUD/juice").value = jetpack_juice
+	
+	if in_platformer_mode:
+		global_position = our_planet.global_position
+		jetpack_is_boosting = false
+		$jetpack_boost.volume_db = -80.0
+		
+		if platformer_char and !platformer_char.is_inside_tree() and platformer_scene_loaded:
+			in_platformer_mode = false
+			platformer_scene_loaded = false
+			our_planet = null
+			platformer_char = null
+		elif platformer_char:
+			jetpack_juice = platformer_char.jetpack_juice
+		
+		return
 	
 	input_dir = Input.get_vector(
 		"left", "right",
@@ -48,7 +70,7 @@ func _physics_process(_delta: float) -> void:
 	for body in $attraction_radius.get_overlapping_bodies():
 		if body is Attractable and body != self:
 			if body.is_in_group("star"):
-				print("near a star!")
+				#print("near a star!")
 				mus_is_near_star = true
 			#print("char is hitting", body.name)
 			velocity += get_attraction_velocity_to(body)
@@ -64,9 +86,9 @@ func _physics_process(_delta: float) -> void:
 			jetpack_is_boosting = true
 			$sprite/jetpack.play("fire")
 			velocity += (input_dir) * jetpack_accel
-			
-			if velocity.length() > jetpack_speed:
-				velocity *= jetpack_deccel
+			#
+			#if velocity.length() > jetpack_speed:
+			#	velocity *= jetpack_deccel
 		else:
 			jetpack_is_boosting = false
 			
@@ -76,14 +98,19 @@ func _physics_process(_delta: float) -> void:
 		jetpack_is_boosting = false
 		if Input.is_action_just_pressed("boost"):
 			velocity += input_dir * normal_speed_boost
-		if Input.is_action_pressed("boost"):
+		elif Input.is_action_pressed("boost"):
+			if !is_on_floor():
+				$sprite.play("swim")
 			velocity += input_dir * normal_speed
+		else:
+			if !$sprite.is_playing() and $sprite.frame == 0:
+				$sprite.play("to_free")
 	
 	#throwing the jetpack lol
 	if Input.is_action_just_pressed("throw"):
 		if has_jetpack:
 			has_jetpack = false
-			var n_jetpack = preload("res://jetpack.tscn").instantiate()
+			var n_jetpack = preload("res://scenesandscripts/jetpack.tscn").instantiate()
 			
 			get_parent().add_child(n_jetpack, true)
 			
@@ -95,7 +122,7 @@ func _physics_process(_delta: float) -> void:
 			n_jetpack.global_position = global_position + (input_dir * throw_boost) + throw_offset
 			n_jetpack.velocity = input_dir * throw_boost + velocity
 			n_jetpack.juice = jetpack_juice
-			velocity = -input_dir * throw_boost
+			velocity += -input_dir * throw_boost
 			
 	
 	get_node("../HUD/juice").visible = has_jetpack
@@ -127,3 +154,29 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	move_and_slide()
+
+func die():
+	set_process(false)
+	print("WE JUST DIEDDDDDD :(")
+	#put some menu thing here
+	set_process(true)
+	get_tree().reload_current_scene()
+
+func _on_interaction_area_body_entered(body: Node2D) -> void:
+	if in_platformer_mode:
+		return
+	
+	if body.is_in_group("star"):
+		die()
+	if body.is_in_group("planet"):
+		print("GOING INTO PLANET:", body.name)
+		
+		in_platformer_mode = true
+		our_planet = body
+		
+		body.generate_platformer_world()
+		await body.load_platformer_world()
+		
+		platformer_char = body.platformer.get_node("char")
+		platformer_char.jetpack_juice = jetpack_juice
+		platformer_scene_loaded = true

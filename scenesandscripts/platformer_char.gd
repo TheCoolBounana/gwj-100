@@ -28,7 +28,7 @@ const dir_smoothing_weight = 0.1
 var input_dir = Vector2.ZERO
 var dir = Vector2.ZERO
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	velocity.y += get_parent().planet_mass * G * grav
 	#print("grav:", get_parent().planet_mass * G * 200)
 	
@@ -63,8 +63,8 @@ func _process(_delta: float) -> void:
 		
 		if input_dir != Vector2.ZERO:
 			dir = Vector2.from_angle(lerp_angle(dir.angle(), input_dir.angle(), dir_smoothing_weight))
-		else:
-			dir = Vector2.from_angle(lerp_angle(dir.angle(), PI*1.5, dir_smoothing_weight))
+		#else:
+		#	dir = Vector2.from_angle(lerp_angle(dir.angle(), PI*1.5, dir_smoothing_weight))
 		
 		$sprite.rotation = dir.angle() + PI/2.0
 	
@@ -109,7 +109,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("throw"):
 		if has_jetpack:
 			has_jetpack = false
-			var n_jetpack = preload("res://jetpack.tscn").instantiate()
+			var n_jetpack = preload("res://scenesandscripts/jetpack.tscn").instantiate()
 			
 			get_parent().add_child(n_jetpack, true)
 			n_jetpack.global_position = global_position + input_dir * throw_boost

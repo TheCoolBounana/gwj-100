@@ -45,6 +45,7 @@ func start_game():
 		
 		$music.in_main_menu = false
 		$ProcGen.start_generation(null)
+		$HUD.visible = true
 		
 		fade_transition(false,0.5)
 		start_button_cooldown = false

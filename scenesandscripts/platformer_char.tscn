@@ -15,6 +15,18 @@ size = Vector2(8, 4)
 atlas = ExtResource("3_0wol1")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
+atlas = ExtResource("3_0wol1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u3jc"]
+atlas = ExtResource("3_0wol1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prgex"]
+atlas = ExtResource("3_0wol1")
+region = Rect2(32, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_2b40v"]
 atlas = ExtResource("1_0a0dc")
 region = Rect2(0, 0, 8, 16)
@@ -43,6 +55,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_vourw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u3jc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prgex")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_2b40v")
 }, {
 "duration": 1.0,
@@ -57,6 +83,11 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"wiggle",
+"speed": 5.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_fhesb"]

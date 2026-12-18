@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dpljnnjttepvj"]
+
+[ext_resource type="Texture2D" uid="uid://b274iysgoddl6" path="res://sprites/gui/placeholder_logo.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://mvcw4prkb0xi" path="res://scenesandscripts/main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://cgqus8yphrq44" path="res://sprites/gui/button_placeholdefr.png" id="2_7vrkn"]
+
+[node name="MainMenu" type="Control" unique_id=1931866261]
+layout_mode = 3
+anchor_right = 0.25
+anchor_bottom = 0.25
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="TitleScreen" type="BoxContainer" parent="." unique_id=837029406]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.4
+anchor_bottom = 1.0
+alignment = 1
+vertical = true
+
+[node name="Logo" type="TextureRect" parent="TitleScreen" unique_id=1294640616]
+texture_filter = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_06t4h")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Padding1" type="Panel" parent="TitleScreen" unique_id=985402308]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="StartButton" type="TextureButton" parent="TitleScreen" unique_id=870972313]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_7vrkn")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="TitleScreen/StartButton" unique_id=1763224157]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 4
+
+[node name="OptionsButton" type="TextureButton" parent="TitleScreen" unique_id=1905902795]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_7vrkn")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="TitleScreen/OptionsButton" unique_id=1980147100]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 4
+
+[node name="CreditsButton" type="TextureButton" parent="TitleScreen" unique_id=831342660]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_7vrkn")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="TitleScreen/CreditsButton" unique_id=972511986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 4
+
+[node name="CreditsScreen" type="VBoxContainer" parent="." unique_id=22594091]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.4
+anchor_bottom = 1.0
+grow_vertical = 2
+alignment = 1
+
+[node name="line1" type="Label" parent="CreditsScreen" unique_id=1284557409]
+layout_mode = 2
+text = "credit text here"
+
+[node name="BackButton" type="TextureButton" parent="CreditsScreen" unique_id=664294320]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_7vrkn")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="CreditsScreen/BackButton" unique_id=884910744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 4
+
+[connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_clicked"]
+[connection signal="pressed" from="TitleScreen/OptionsButton" to="." method="_on_options_clicked"]
+[connection signal="pressed" from="TitleScreen/CreditsButton" to="." method="_on_credits_clicked"]
+[connection signal="pressed" from="CreditsScreen/BackButton" to="." method="_on_credits_back_clicked"]

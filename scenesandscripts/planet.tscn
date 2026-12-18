@@ -24,7 +24,7 @@ load_path = "res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1
 [sub_resource type="CircleShape2D" id="CircleShape2D_eol05"]
 radius = 1024.0
 
-[node name="Planet" type="CharacterBody2D" unique_id=540666400]
+[node name="Planet" type="CharacterBody2D" unique_id=540666400 groups=["planet"]]
 collision_layer = 2
 collision_mask = 0
 platform_on_leave = 2
@@ -42,7 +42,7 @@ texture_filter = 1
 texture_repeat = 1
 texture = SubResource("CompressedTexture2D_cv3wj")
 
-[node name="attraction_radius" type="Area2D" parent="." unique_id=1453744060 groups=["planet"]]
+[node name="attraction_radius" type="Area2D" parent="." unique_id=1453744060]
 collision_layer = 0
 collision_mask = 6
 

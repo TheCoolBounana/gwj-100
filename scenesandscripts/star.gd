@@ -5,7 +5,9 @@ var atmosphere_multi = 4
 
 func initialize(star_radius: int, atmosphere_radius: int, color_rgb: Color):
 	mass = star_radius * 20000
-	$CollisionShape2D.shape.radius = star_radius
+	$CollisionShape2D.shape.radius = star_radius - 6
+	#doing the - 6 just to give some leeway to player
+	#the collision is a bit harsh otherwise
 	
 	$AtmosphereLayer.scale = Vector2.ONE * atmosphere_radius * 2 * atmosphere_multi/$AtmosphereLayer.texture.width
 	#$AtmosphereLayer.texture.height = atmosphere_radius * 2

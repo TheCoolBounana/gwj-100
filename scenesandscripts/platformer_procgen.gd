@@ -20,14 +20,15 @@ var SEED = 0
 @onready var c = get_node("../char")
 
 
-func initialize(s: int):
+func initialize(s: int, c: float):
 	SEED = s
+	CHAOS = c
 	
 	noise.seed = SEED
 	noise.fractal_octaves = NOISE_LAYERS
 	noise.frequency = CHAOS
 	
-	for i in range(-2, 2):
+	for i in range(-5, 5):
 		generate_chunk(i)
 		load_chunk(i)
 
