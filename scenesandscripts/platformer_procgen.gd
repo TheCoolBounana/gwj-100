@@ -35,14 +35,13 @@ func initialize(s: int, c: float):
 
 func generate_chunk(id: int):
 	if id in chunks:
-		return
-	
-	
+		return false
+		
 	print("GENERATING CHUNK", id)
 	
-	var rng = RandomNumberGenerator.new()
+	#var rng = RandomNumberGenerator.new()
 	
-	rng.seed = 123456789 * id + SEED
+	#rng.seed = 123456789 * id + SEED
 	
 	var vectors = []
 	
@@ -50,10 +49,11 @@ func generate_chunk(id: int):
 		vectors.append(Vector2i(x, (MIN_HEIGHT+MAX_HEIGHT)/2.0 + noise.get_noise_1d(id * CHUNK_SIZE + x) * (MAX_HEIGHT - MIN_HEIGHT)))
 	
 	chunks[id] = vectors
+	
+	return true
 
 func load_chunk(id: int):
 	print("LOADING CHUNK", id)
-	
 	
 	var cells = []
 	
@@ -63,12 +63,23 @@ func load_chunk(id: int):
 	
 	get_node("../tiles").set_cells_terrain_connect(cells, 0, 0)
 
-
-
 func _process(delta: float) -> void:
 	var char_chunk = floor(c.position.x/CHUNK_SIZE)
 	
 	if char_chunk != curr_chunk:
 		curr_chunk = char_chunk
-		generate_chunk(curr_chunk)
-		load_chunk(curr_chunk)
+		
+		for i in 7:
+			var load_chunk_offset = i - 4 # -2 to 2
+			var chunk_to_load = curr_chunk + load_chunk_offset
+			
+			var half_screen_size = $"../..".size.x / 2
+			
+			if not generate_chunk(chunk_to_load):
+				var chunk_left_abs_pos = chunk_to_load * CHUNK_SIZE
+				var chunk_right_abs_pos = (chunk_to_load + 1) * CHUNK_SIZE
+				
+				if (chunk_left_abs_pos - c.position.x) > half_screen_size and (chunk_right_abs_pos - c.position.x) > half_screen_size:
+					load_chunk(chunk_to_load)
+		
+		

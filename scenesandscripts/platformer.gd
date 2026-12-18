@@ -1,16 +1,13 @@
 extends Node2D
 
-
-var SEED = 0
-
 var rng = RandomNumberGenerator.new()
 
 var planet_mass = 32
 var CHAOS = 0.01
 
-func initialize(c: Color):
+func initialize(seed: int, c: Color):
 	$tiles.modulate = c
-	$procgen.initialize(SEED, CHAOS)
+	$procgen.initialize(seed, CHAOS)
 	$char.set_physics_process(false)
 
 #func _ready() -> void:

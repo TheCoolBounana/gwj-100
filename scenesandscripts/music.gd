@@ -45,7 +45,7 @@ func _process(d: float) -> void:
 				fade(d, $"02", 20.0)
 		
 		if near_star:
-			fade(d, $"03", 180.0)
+			fade(d, $"03", 180.0, -5.0)
 			fade(d, $"02", -120.0)
 		else:
 			fade(d, $"03", -120.0)

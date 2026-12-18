@@ -1,6 +1,9 @@
 extends Node
 
-var SEED = 500
+var seed = 500
+
+const USE_RANDOM_SEED = false
+const STATIC_SEED = 500
 
 const SOLAR_SYSTEM_MAX_SIZE = 2000
 const CHUNK_SIZE = 2000
@@ -19,7 +22,7 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 	#print("GENERATING CHUNK: %s" % Vector2(x_chunk_coord, y_chunk_coord))
 	
 	var chunk_rng = RandomNumberGenerator.new()
-	var chunk_seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
+	var chunk_seed = seed + x_chunk_coord * 1293 + y_chunk_coord * 6472
 	
 	chunk_rng.seed = chunk_seed
 	
@@ -65,10 +68,12 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 		generated_chunks[chunk_coord] = null
 	
 func start_generation(custom_seed):
-	if custom_seed:
-		SEED = custom_seed
+	if not USE_RANDOM_SEED:
+		seed = STATIC_SEED
+	elif custom_seed:
+		seed = custom_seed
 	else:
-		SEED = randi_range(0,100000)
+		seed = randi_range(0,100000)
 		
 	enable_generation = true
 	

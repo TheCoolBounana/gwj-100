@@ -8,9 +8,10 @@ var color = Color(1, 1, 1, 1)
 @onready var platformer_container = get_node_or_null("../../../platformer/platformercontainer/viewport")
 @onready var platformer = preload("res://scenesandscripts/platformer.tscn")
 
+var SEED = 0
 var CHAOS = 0.02
 
-func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color):
+func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color, random_seed: int):
 	mass = planet_radius * 0.5
 	$CollisionShape2D.shape.radius = planet_radius
 	
@@ -41,9 +42,12 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	var texture_size = $sprite.texture.get_size()
 	$sprite.scale = Vector2(planet_radius / texture_size.x, planet_radius / texture_size.y) * 2
 
+	var rng = RandomNumberGenerator.new()
+	rng.seed = random_seed
 	
-	CHAOS = randf() * 0.05
+	CHAOS = rng.randf() * 0.05
 	
+	SEED = random_seed
 	
 	var relative_pos = orbit_center - position
 	var velocity_vector = Vector2(relative_pos.y,-relative_pos.x).normalized() * orbit_radius * orbit_speed
@@ -56,17 +60,13 @@ func generate_platformer_world():
 		platformer.CHAOS = CHAOS
 		platformer.planet_mass = mass
 		
-		#replace this vvvvv
-		platformer.SEED = randi()
-		platformer.initialize(color)
+		platformer.initialize(SEED,color)
 
 func load_platformer_world():
 	platformer_container.call_deferred("add_child", platformer)
 	while not platformer.is_inside_tree():
 		await get_tree().physics_frame
 	platformer.appear()
-	
-	
 
 func _physics_process(_delta: float) -> void:
 	for body in $attraction_radius.get_overlapping_bodies():
