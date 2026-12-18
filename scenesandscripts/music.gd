@@ -24,7 +24,9 @@ func _process(d: float) -> void:
 		if is_boosting:
 			fade(d, $"04", 200.0)
 		else:
-			fade(d, $"04", -1.0)
+			var char_speed = abs(c.velocity.length())
+			var fade_factor = -clamp(23 - (char_speed / 10), 1, 10) # the slower the player is moving, the faster it fades out
+			fade(d, $"04", fade_factor)
 		
 		fade(d, $"02", 20.0)
 	

@@ -13,7 +13,7 @@ var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
 var generated_chunks = {}
 
 func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
-	print("GENERATING CHUNK: %s" % Vector2(x_chunk_coord, y_chunk_coord))
+	#print("GENERATING CHUNK: %s" % Vector2(x_chunk_coord, y_chunk_coord))
 	
 	var chunk_rng = RandomNumberGenerator.new()
 	var chunk_seed = SEED + x_chunk_coord * 1293 + y_chunk_coord * 6472
@@ -42,9 +42,8 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 				if generated_chunks.has(coords) and generated_chunks[coords] != null:
 					var this_chunk_star_pos = generated_chunks[coords]
 					
-					
-					if abs((this_chunk_star_pos - solarsystem_abs_pos).length()) <= SOLAR_SYSTEM_MAX_SIZE * 4:
-						print("can't gnerate cuz chunk %s has a system too close!" % coords)
+					if abs((this_chunk_star_pos - solarsystem_abs_pos).length()) <= SOLAR_SYSTEM_MAX_SIZE * 3:
+						#print("can't gnerate cuz chunk %s has a system too close!" % coords)
 						can_generate = false
 						break
 	
@@ -53,7 +52,7 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets,SOLAR_SYSTEM_MAX_SIZE,chunk_seed)
 		get_parent().add_child(solar_system, true)
 		
-		print("	generated a solar system at: %s" % solarsystem_abs_pos)
+		#print("	generated a solar system at: %s" % solarsystem_abs_pos)
 	
 		generated_chunks[chunk_coord] = solarsystem_abs_pos
 	else:
