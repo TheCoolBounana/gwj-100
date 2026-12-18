@@ -155,19 +155,20 @@ func _physics_process(_delta: float) -> void:
 	
 	move_and_slide()
 
-func die():
+func die(star_body):
+	var star_color = star_body.star_color
+	
 	set_process(false)
 	print("WE JUST DIEDDDDDD :(")
-	#put some menu thing here
-	set_process(true)
-	get_tree().reload_current_scene()
+	
+	get_parent().game_over(star_color, 0)
 
 func _on_interaction_area_body_entered(body: Node2D) -> void:
 	if in_platformer_mode:
 		return
 	
 	if body.is_in_group("star"):
-		die()
+		die(body)
 	if body.is_in_group("planet"):
 		print("GOING INTO PLANET:", body.name)
 		

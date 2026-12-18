@@ -7,6 +7,7 @@ var is_boosting = false
 
 var char_node = null
 var in_main_menu = true
+var in_death_screen = false
 var in_game_menu = false # pause menu/options menu etc
 
 func _ready():
@@ -19,6 +20,12 @@ func _process(d: float) -> void:
 		fade(0.1, $"01", -60.0)
 		fade(0.1, $"03", -60.0)
 		fade(0.1, $"04", -60.0)
+	elif in_death_screen == true:
+		fade(0.1, $"03", 60.0, -5.0)
+		
+		fade(0.1, $"01", -5.0)
+		fade(0.1, $"02", -5.0)
+		fade(0.1, $"04", -5.0)
 	elif in_game_menu == true:
 		pass
 	elif char_node:

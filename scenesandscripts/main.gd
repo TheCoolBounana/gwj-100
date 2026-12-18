@@ -2,6 +2,7 @@ extends Node2D
 
 var char_scene = preload("res://scenesandscripts/char.tscn")
 var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
+var death_screen_scene = preload("res://scenesandscripts/death_screen.tscn")
 
 var current_menu_solar_system = null
 var start_button_cooldown = false
@@ -51,7 +52,7 @@ func start_game():
 		start_button_cooldown = false
 
 func main_menu():
-	await fade_transition(true,0.5)
+	await fade_transition(true,0)
 	
 	$HUD.hide()
 	$MainMenu.show()
@@ -77,6 +78,23 @@ func main_menu():
 	$ProcGen.stop_generation()
 	
 	fade_transition(false,0.5)
+	
+func game_over(star_color,death_message_id):
+	camera.reparent(self)
+	
+	$music.in_death_screen = true
+	
+	$ProcGen.stop_generation()
+	$char.queue_free()
+	
+	var death_screen = death_screen_scene.instantiate()
+	
+	add_child(death_screen)
+	move_child(death_screen,1000)
+	
+	await death_screen.show_death_screen(star_color,death_message_id)
+	
+	$ProcGen.reset_all()
 
 func _ready():
 	main_menu()

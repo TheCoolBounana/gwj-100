@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://yxqq7bo4cmp1"]
+
+[ext_resource type="Script" uid="uid://b1gsjh174h345" path="res://scenesandscripts/death_screen.gd" id="1_ex68u"]
+[ext_resource type="PackedScene" uid="uid://oxgiivwv54mf" path="res://scenesandscripts/image_button.tscn" id="1_if853"]
+
+[node name="DeathScreen" type="Control" unique_id=848278766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ex68u")
+
+[node name="GuiContainer" type="CanvasLayer" parent="." unique_id=354116366]
+layer = 9999
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GuiContainer" unique_id=97402388]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TopText" type="Label" parent="GuiContainer/VBoxContainer" unique_id=1513768583]
+texture_filter = 1
+layout_mode = 2
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="TopText2" type="Label" parent="GuiContainer/VBoxContainer" unique_id=1505930106]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "death msg"
+horizontal_alignment = 1
+
+[node name="Padding1" type="Panel" parent="GuiContainer/VBoxContainer" unique_id=1592419841]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TitleButton" parent="GuiContainer/VBoxContainer" unique_id=1066946870 instance=ExtResource("1_if853")]
+layout_mode = 2
+button_text = "Back to Title"
+
+[node name="FadeUI" type="CanvasLayer" parent="." unique_id=953272627]
+layer = 9997
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="FadeUI" unique_id=690690513]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+
+[connection signal="pressed2" from="GuiContainer/VBoxContainer/TitleButton" to="." method="_on_title_button_clicked"]

@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 				var chunk_left_abs_pos = chunk_to_load * CHUNK_SIZE
 				var chunk_right_abs_pos = (chunk_to_load + 1) * CHUNK_SIZE
 				
-				if (chunk_left_abs_pos - c.position.x) > half_screen_size and (chunk_right_abs_pos - c.position.x) > half_screen_size:
+				if abs(chunk_left_abs_pos - c.position.x) > half_screen_size and abs(chunk_right_abs_pos - c.position.x) > half_screen_size:
 					load_chunk(chunk_to_load)
 		
 		

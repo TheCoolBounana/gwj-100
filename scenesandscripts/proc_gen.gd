@@ -80,10 +80,11 @@ func start_generation(custom_seed):
 func stop_generation():
 	enable_generation = false
 	
+func reset_all():
 	generated_chunks = {}
 	
 	for i in get_children():
-			i.queue_free()
+		i.queue_free()
 	
 func _process(_delta: float) -> void:
 	if enable_generation:

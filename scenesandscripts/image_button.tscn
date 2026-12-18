@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://oxgiivwv54mf"]
+
+[ext_resource type="Script" uid="uid://b1o1da8gw6qgr" path="res://scenesandscripts/image_button.gd" id="1_pudt3"]
+[ext_resource type="Texture2D" uid="uid://cgqus8yphrq44" path="res://sprites/gui/button_placeholdefr.png" id="2_rpsg8"]
+
+[node name="ImageButton" type="TextureButton" unique_id=1066946870]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 15)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_rpsg8")
+stretch_mode = 0
+script = ExtResource("1_pudt3")
+
+[node name="Label" type="Label" parent="." unique_id=1419144998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "button"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 4
+
+[connection signal="pressed" from="." to="." method="on_click"]

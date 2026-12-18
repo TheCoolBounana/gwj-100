@@ -117,6 +117,7 @@ offset_bottom = 256.0
 offset = Vector2(640, 512)
 
 [node name="FadeUI" type="CanvasLayer" parent="." unique_id=2136866492]
+layer = 10000
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="FadeUI" unique_id=33519646]

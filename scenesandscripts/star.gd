@@ -2,8 +2,11 @@ extends Attractable
 
 # todo: kill player
 var atmosphere_multi = 4
+var star_color = Color()
 
 func initialize(star_radius: int, atmosphere_radius: int, color_rgb: Color):
+	star_color = color_rgb
+	
 	mass = star_radius * 20000
 	$CollisionShape2D.shape.radius = star_radius - 6
 	#doing the - 6 just to give some leeway to player
