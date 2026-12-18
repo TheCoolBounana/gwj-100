@@ -1,14 +1,17 @@
 extends Node
 
-const SEED = 500
+var SEED = 500
 
 const SOLAR_SYSTEM_MAX_SIZE = 2000
 const CHUNK_SIZE = 2000
+const SPAWN_EXCLUSION_RADIUS = 500
 
 const PLANET_COUNT_MIN = 2
 const PLANET_COUNT_MAX = 4
 
 var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
+
+var enable_generation = false
 
 var generated_chunks = {}
 
@@ -46,11 +49,14 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 						#print("can't gnerate cuz chunk %s has a system too close!" % coords)
 						can_generate = false
 						break
+				elif abs((solarsystem_abs_pos - Vector2.ZERO)).length() <= SPAWN_EXCLUSION_RADIUS:
+					can_generate = false
+					break
 	
 	if can_generate:
 		var solar_system = solar_system_scene.instantiate()
-		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets,SOLAR_SYSTEM_MAX_SIZE,chunk_seed)
-		get_parent().add_child(solar_system, true)
+		solar_system.spawn_solar_system(solarsystem_abs_pos,number_planets,SOLAR_SYSTEM_MAX_SIZE,chunk_seed,false)
+		add_child(solar_system, true)
 		
 		#print("	generated a solar system at: %s" % solarsystem_abs_pos)
 	
@@ -58,16 +64,33 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 	else:
 		generated_chunks[chunk_coord] = null
 	
-func _process(_delta: float) -> void:
-	var player_pos = $"../char".position
-	var current_chunk_pos = Vector2(floor(player_pos.x / CHUNK_SIZE), floor(player_pos.y / CHUNK_SIZE))
+func start_generation(custom_seed):
+	if custom_seed:
+		SEED = custom_seed
+	else:
+		SEED = randi_range(0,100000)
+		
+	enable_generation = true
 	
-	for i in 3:
-		for j in 3:
-			var x = i - 1
-			var y = j - 1
-			
-			var target_chunk_pos = current_chunk_pos + Vector2(x, y)
-			
-			if not generated_chunks.has(target_chunk_pos):
-				generate_chunk(target_chunk_pos.x, target_chunk_pos.y)
+func stop_generation():
+	enable_generation = false
+	
+	generated_chunks = {}
+	
+	for i in get_children():
+			i.queue_free()
+	
+func _process(_delta: float) -> void:
+	if enable_generation:
+		var player_pos = $"../char".position
+		var current_chunk_pos = Vector2(floor(player_pos.x / CHUNK_SIZE), floor(player_pos.y / CHUNK_SIZE))
+		
+		for i in 3:
+			for j in 3:
+				var x = i - 1
+				var y = j - 1
+				
+				var target_chunk_pos = current_chunk_pos + Vector2(x, y)
+				
+				if not generated_chunks.has(target_chunk_pos):
+					generate_chunk(target_chunk_pos.x, target_chunk_pos.y)

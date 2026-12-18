@@ -1,0 +1,81 @@
+extends Node2D
+
+var char_scene = preload("res://scenesandscripts/char.tscn")
+var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
+
+var current_menu_solar_system = null
+var start_button_cooldown = false
+
+@onready var camera = $Camera2D
+
+var FADE_COLOR_TRANSPARENT = Color.from_rgba8(20,18,29,0)
+var FADE_COLOR_SOLID = Color.from_rgba8(20,18,29,255)
+
+func fade_transition(enabled, transition_duration):
+	if enabled:
+		$FadeUI.visible = true
+		$FadeUI/ColorRect.color = FADE_COLOR_TRANSPARENT
+		get_tree().create_tween().tween_property($FadeUI/ColorRect,"color",FADE_COLOR_SOLID,transition_duration)
+	else:
+		$FadeUI/ColorRect.color = FADE_COLOR_SOLID
+		get_tree().create_tween().tween_property($FadeUI/ColorRect,"color",FADE_COLOR_TRANSPARENT,transition_duration)
+		
+	await get_tree().create_timer(transition_duration).timeout
+	
+	if not enabled:
+		$FadeUI.visible = false
+
+func start_game():
+	if not start_button_cooldown:
+		start_button_cooldown = true
+		await fade_transition(true,0.5)
+		
+		$MainMenu.hide()
+		$HUD.show()
+		
+		if current_menu_solar_system:
+			current_menu_solar_system.queue_free()
+			current_menu_solar_system = null
+		
+		var playerchar = char_scene.instantiate()
+		
+		add_child(playerchar)
+		camera.reparent(playerchar)
+		camera.offset = Vector2.ZERO
+		
+		$music.in_main_menu = false
+		$ProcGen.start_generation(null)
+		
+		fade_transition(false,0.5)
+		start_button_cooldown = false
+
+func main_menu():
+	await fade_transition(true,0.5)
+	
+	$HUD.hide()
+	$MainMenu.show()
+	
+	if get_node_or_null("char"):
+		$char.queue_free()
+	
+	var screen_size = $"..".size
+	
+	if not current_menu_solar_system:
+		var menu_system = solar_system_scene.instantiate()
+		current_menu_solar_system = menu_system
+		
+		menu_system.spawn_solar_system(screen_size, 8, 1000, randi(), true)
+		
+		add_child(menu_system)
+		move_child(menu_system,0) # prevents it from going on top of gui
+		
+	camera.reparent(self)
+	camera.offset = screen_size / 2
+	
+	$music.in_main_menu = true
+	$ProcGen.stop_generation()
+	
+	fade_transition(false,0.5)
+
+func _ready():
+	main_menu()

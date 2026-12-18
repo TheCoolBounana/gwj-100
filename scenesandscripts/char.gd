@@ -27,7 +27,7 @@ func _ready() -> void:
 	mass = 0.5
 
 func _physics_process(_delta: float) -> void:
-	get_node("../ui/juice").value = jetpack_juice
+	get_node("../HUD/juice").value = jetpack_juice
 	
 	input_dir = Input.get_vector(
 		"left", "right",
