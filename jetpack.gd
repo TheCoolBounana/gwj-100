@@ -1,7 +1,7 @@
 extends Attractable
 
 
-var juice = 51 + randi() % 50
+var juice = 100
 var juice_depletion_speed = 0.5
 var boosting = false
 

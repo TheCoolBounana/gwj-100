@@ -53,6 +53,8 @@ star_amount = 700
 star_scale = 0.3
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1661854062]
+[node name="platformer" type="CanvasLayer" parent="." unique_id=52931729]
+
 layer = 100
 visible = false
 

@@ -1,0 +1,73 @@
+extends Node
+
+var noise = FastNoiseLite.new()
+
+const CHUNK_SIZE = 40
+var MAX_HEIGHT = 24
+var MIN_HEIGHT = 8
+
+var NOISE_LAYERS = 4
+var CHAOS = 0.02
+
+var curr_chunk = 0
+
+var chunks = {
+	
+}
+
+var SEED = 0
+
+@onready var c = get_node("../char")
+
+
+func initialize(s: int):
+	SEED = s
+	
+	noise.seed = SEED
+	noise.fractal_octaves = NOISE_LAYERS
+	noise.frequency = CHAOS
+	
+	for i in range(-2, 2):
+		generate_chunk(i)
+		load_chunk(i)
+
+
+func generate_chunk(id: int):
+	if id in chunks:
+		return
+	
+	
+	print("GENERATING CHUNK", id)
+	
+	var rng = RandomNumberGenerator.new()
+	
+	rng.seed = 123456789 * id + SEED
+	
+	var vectors = []
+	
+	for x in range(CHUNK_SIZE+1):
+		vectors.append(Vector2i(x, (MIN_HEIGHT+MAX_HEIGHT)/2.0 + noise.get_noise_1d(id * CHUNK_SIZE + x) * (MAX_HEIGHT - MIN_HEIGHT)))
+	
+	chunks[id] = vectors
+
+func load_chunk(id: int):
+	print("LOADING CHUNK", id)
+	
+	
+	var cells = []
+	
+	for vect in chunks[id]:
+		for y in range(vect.y):
+			cells.append(Vector2(id*CHUNK_SIZE + vect.x, 16-y))
+	
+	get_node("../tiles").set_cells_terrain_connect(cells, 0, 0)
+
+
+
+func _process(delta: float) -> void:
+	var char_chunk = floor(c.position.x/CHUNK_SIZE)
+	
+	if char_chunk != curr_chunk:
+		curr_chunk = char_chunk
+		generate_chunk(curr_chunk)
+		load_chunk(curr_chunk)

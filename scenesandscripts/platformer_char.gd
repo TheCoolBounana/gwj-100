@@ -1,0 +1,132 @@
+extends Attractable
+
+##gameplay vars##
+var has_jetpack = true
+var jetpack_juice = 100.0
+var jetpack_depletion_speed = 1.0
+var jetpack_is_boosting = false
+var jumping = false
+
+##movement constants##
+
+const jetpack_speed = 120
+const jetpack_accel = 2
+const jetpack_deccel = 0.99
+const normal_speed = 0.25
+const normal_speed_boost = 2
+const throw_boost = 15
+const jump_height = -40
+
+const grav = 9999999
+
+const walk_speed = 48
+const walk_accel = 8
+const walk_deccel = 0.8
+const dir_smoothing_weight = 0.1
+
+
+var input_dir = Vector2.ZERO
+var dir = Vector2.ZERO
+
+func _process(_delta: float) -> void:
+	velocity.y += get_parent().planet_mass * G * grav
+	#print("grav:", get_parent().planet_mass * G * 200)
+	
+	input_dir = Input.get_vector(
+		"left", "right",
+		"up", "down"
+	)
+	
+	if is_on_floor():
+		jumping = false
+		
+		$sprite.rotation = 0.0
+		velocity.y = 0
+		dir = Vector2.UP
+		
+		if Input.is_action_pressed("boost"):
+			#print("jumpped!")
+			jumping = true
+			velocity.y = jump_height
+			#print(velocity)
+		if input_dir.x == 0:
+			velocity.x *= walk_deccel
+			$sprite.play("idle")
+		elif abs(velocity.x) < walk_speed:
+			$sprite.play("walk")
+			$sprite.scale.x = sign(input_dir.x)
+			velocity.x += input_dir.x * walk_accel
+		
+	else:
+		#put normal space functionality HERE
+		$sprite.play("idle")
+		
+		if input_dir != Vector2.ZERO:
+			dir = Vector2.from_angle(lerp_angle(dir.angle(), input_dir.angle(), dir_smoothing_weight))
+		else:
+			dir = Vector2.from_angle(lerp_angle(dir.angle(), PI*1.5, dir_smoothing_weight))
+		
+		$sprite.rotation = dir.angle() + PI/2.0
+	
+	
+	if has_jetpack:
+		if Input.is_action_pressed("boost") and !jumping:
+			jetpack_juice -= jetpack_depletion_speed * _delta
+			
+			$jetpack_boost.volume_db = -20.0
+			$jetpack_boost.pitch_scale = max(abs(velocity.x), abs(velocity.y))/jetpack_speed / 0.5 + 0.5
+			
+			jetpack_is_boosting = true
+			$sprite/jetpack.play("fire")
+			if $sprite.animation == "walk":
+				$sprite/jetpack.play("side_fire")
+			if input_dir == Vector2.ZERO:
+				input_dir = Vector2.UP
+			velocity += (input_dir) * jetpack_accel
+			
+			if velocity.length() > jetpack_speed:
+				velocity.x *= jetpack_deccel
+				#print("we are jetpack boosting!")
+				#print(velocity)
+		else:
+			if !Input.is_action_pressed("boost"):
+				jumping = false
+			jetpack_is_boosting = false
+			
+			$jetpack_boost.volume_db -= _delta * 80.0
+			$sprite/jetpack.play("normal")
+			
+			if $sprite.animation == "walk":
+				$sprite/jetpack.play("side_normal")
+	else:
+		jetpack_is_boosting = false
+		if Input.is_action_just_pressed("boost"):
+			velocity += input_dir * normal_speed_boost
+		if Input.is_action_pressed("boost"):
+			velocity += input_dir * normal_speed
+	
+	#throwing the jetpack lol its the same code somehow
+	if Input.is_action_just_pressed("throw"):
+		if has_jetpack:
+			has_jetpack = false
+			var n_jetpack = preload("res://jetpack.tscn").instantiate()
+			
+			get_parent().add_child(n_jetpack, true)
+			n_jetpack.global_position = global_position + input_dir * throw_boost
+			n_jetpack.velocity = input_dir * throw_boost + velocity
+			n_jetpack.juice = jetpack_juice
+			velocity = -input_dir * throw_boost
+			
+	
+	
+	$sprite/fx/lights.visible = jetpack_is_boosting
+	$sprite/fx/Lparticles.emitting = jetpack_is_boosting
+	$sprite/fx/Rparticles.emitting = jetpack_is_boosting
+	
+	$sprite/jetpack.visible = has_jetpack
+	
+	$sprite/jetpack/jetpack_straps.visible = not $sprite.animation == "walk"
+	
+	
+	#print(velocity)
+	move_and_slide()
