@@ -5,7 +5,7 @@ const jetpack_depletion_speed = 1.0
 
 ##gameplay variables##
 var jetpack_juice = 100.0
-var has_jetpack = false
+var has_jetpack = true
 var jetpack_is_boosting = false
 
 ##MOVEMENT CONSTANTS##
@@ -30,7 +30,6 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	get_node("../ui/juice").value = jetpack_juice
-	
 	
 	input_dir = Input.get_vector(
 		"left", "right",
@@ -87,7 +86,13 @@ func _physics_process(_delta: float) -> void:
 			var n_jetpack = preload("res://jetpack.tscn").instantiate()
 			
 			get_parent().add_child(n_jetpack, true)
-			n_jetpack.global_position = global_position + input_dir * throw_boost
+			
+			var throw_offset = Vector2.ZERO # more visually distinguishable?
+			
+			if input_dir == Vector2.ZERO:
+				throw_offset = Vector2(((randi_range(0,1)) - 0.5) * 5,((randi_range(0,1)) - 0.5) * 5)
+			
+			n_jetpack.global_position = global_position + (input_dir * throw_boost) + throw_offset
 			n_jetpack.velocity = input_dir * throw_boost + velocity
 			n_jetpack.juice = jetpack_juice
 			velocity = -input_dir * throw_boost

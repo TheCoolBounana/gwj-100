@@ -46,7 +46,7 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 	var star_radius = rng.randi_range(STAR_RADIUS_MIN,STAR_RADIUS_MAX)
 	var star_atmosphere_radius = star_radius + rng.randi_range(STAR_ATMOSPHERE_MIN,STAR_ATMOSPHERE_MAX)
 	
-	star.initialize(star_radius,star_atmosphere_radius,STAR_COLORS.pick_random())
+	star.initialize(star_radius,star_atmosphere_radius,STAR_COLORS[rng.randi_range(0,len(STAR_COLORS) - 1)])
 	
 	add_child(star)
 	
@@ -62,8 +62,8 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 		
 		var planet_radius = rng.randi_range(PLANET_RADIUS_MIN,PLANET_RADIUS_MAX)
 		var planet_atmosphere_radius = planet_radius + rng.randi_range(PLANET_ATMOSPHERE_MIN,PLANET_ATMOSPHERE_MAX)
-		var planet_sprite = "%s.png" % (randi() % PLANET_TEXTURE_AMT)
-		var planet_color = Color.from_hsv(randf(), randf() * 0.5 + 0.25, randf() * 0.25 + 0.75)
+		var planet_sprite = "%s.png" % (rng.randi() % PLANET_TEXTURE_AMT)
+		var planet_color = Color.from_hsv(rng.randf(), rng.randf() * 0.5 + 0.25, rng.randf() * 0.25 + 0.75)
 		
 		var orbit_speed = rng.randi_range(ORBIT_SPEED_MIN,ORBIT_SPEED_MAX)
 		if rng.randf() < COUNTERCLOCKWISE_ORBIT_CHANCE:

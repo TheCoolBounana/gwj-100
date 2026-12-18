@@ -10,7 +10,6 @@
 [ext_resource type="AudioStream" uid="uid://yig3cf250w1v" path="res://sounds/music/02.wav" id="5_r6vai"]
 [ext_resource type="AudioStream" uid="uid://bsyx3r7501r7i" path="res://sounds/music/03.wav" id="6_dkvj6"]
 [ext_resource type="AudioStream" uid="uid://cmxu7m3pgrkqs" path="res://sounds/music/04.wav" id="7_sbvr1"]
-[ext_resource type="PackedScene" uid="uid://cc2okgsft0jh3" path="res://jetpack.tscn" id="9_dkvj6"]
 
 [node name="Main" type="Node2D" unique_id=601820186]
 
@@ -94,6 +93,3 @@ autoplay = true
 stream = ExtResource("7_sbvr1")
 volume_db = -80.0
 autoplay = true
-
-[node name="jetpack" parent="." unique_id=1344680079 instance=ExtResource("9_dkvj6")]
-position = Vector2(-40, -32)

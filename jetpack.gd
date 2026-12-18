@@ -14,6 +14,19 @@ var lerp_to = Vector2.UP
 var accel = 4
 var speed = 24
 
+const PICKUP_COOLDOWN = 1.5
+var on_pickup_cooldown = true
+
+func _ready():
+	on_pickup_cooldown = true
+	await get_tree().create_timer(PICKUP_COOLDOWN,false).timeout
+	on_pickup_cooldown = false
+	
+	# check if player is touching after cooldown ends
+	for i in $equip_area.get_overlapping_bodies():
+		_on_equip_area_body_entered(i)
+	
+
 func _process(_delta: float) -> void:
 	
 	$fx/lights.visible = boosting
@@ -57,6 +70,7 @@ func lil_boost():
 
 func _on_equip_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("char"):
-		body.has_jetpack = true
-		body.jetpack_juice = juice
-		queue_free()
+		if not on_pickup_cooldown:
+			body.has_jetpack = true
+			body.jetpack_juice = juice
+			queue_free()
