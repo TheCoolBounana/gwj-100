@@ -11,7 +11,9 @@ var jetpack_is_boosting = false
 ##MOVEMENT CONSTANTS##
 const jetpack_speed = 120
 const jetpack_accel = 2
-const normal_speed = 1
+const jetpack_deccel = 0.99
+const normal_speed = 0.25
+const normal_speed_boost = 2
 const throw_boost = 15
 
 ##movement variables##
@@ -62,8 +64,10 @@ func _physics_process(_delta: float) -> void:
 			
 			jetpack_is_boosting = true
 			$sprite/jetpack.play("fire")
-			if velocity != input_dir * jetpack_speed:
-				velocity += input_dir * jetpack_accel
+			velocity += (input_dir) * jetpack_accel
+			
+			if velocity.length() > jetpack_speed:
+				velocity *= jetpack_deccel
 		else:
 			jetpack_is_boosting = false
 			
@@ -72,6 +76,8 @@ func _physics_process(_delta: float) -> void:
 	else:
 		jetpack_is_boosting = false
 		if Input.is_action_just_pressed("boost"):
+			velocity += input_dir * normal_speed_boost
+		if Input.is_action_pressed("boost"):
 			velocity += input_dir * normal_speed
 	
 	#throwing the jetpack lol
@@ -87,6 +93,7 @@ func _physics_process(_delta: float) -> void:
 			velocity = -input_dir * throw_boost
 			
 	
+	get_node("../ui/juice").visible = has_jetpack
 	$sprite/fx/lights.visible = jetpack_is_boosting
 	$sprite/fx/Lparticles.emitting = jetpack_is_boosting
 	$sprite/fx/Rparticles.emitting = jetpack_is_boosting
