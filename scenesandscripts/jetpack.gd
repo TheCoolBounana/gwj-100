@@ -1,6 +1,6 @@
 extends Attractable
 
-# disables lil boosts until it has been picked up once
+# *seriously lowers lil boosts until it has been picked up once
 var is_initial_state = false
 
 var juice = 100
@@ -67,7 +67,10 @@ func lil_boost():
 		return
 	
 	boosting = true
-	velocity += dir * speed
+	if !is_initial_state:
+		velocity += dir * speed
+	else:
+		velocity += dir * speed/8.0
 	lerp_to = Vector2(randf()-0.5, randf()-0.5).normalized()
 	await get_tree().create_timer(randf()*0.5).timeout
 	boosting = false

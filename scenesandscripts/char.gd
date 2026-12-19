@@ -87,8 +87,8 @@ func _physics_process(_delta: float) -> void:
 			$sprite/jetpack.play("fire")
 			velocity += (input_dir) * jetpack_accel
 			#
-			#if velocity.length() > jetpack_speed:
-			#	velocity *= jetpack_deccel
+			if velocity.length() > jetpack_speed:
+				velocity *= jetpack_deccel
 		else:
 			jetpack_is_boosting = false
 			
@@ -98,10 +98,10 @@ func _physics_process(_delta: float) -> void:
 		jetpack_is_boosting = false
 		if Input.is_action_just_pressed("boost"):
 			velocity += input_dir * normal_speed_boost
-		elif Input.is_action_pressed("boost"):
-			if !is_on_floor():
-				$sprite.play("swim")
-			velocity += input_dir * normal_speed
+		#elif Input.is_action_pressed("boost"):
+		#	if !is_on_floor():
+		#		$sprite.play("swim")
+		#	velocity += input_dir * normal_speed
 		else:
 			if !$sprite.is_playing() and $sprite.frame == 0:
 				$sprite.play("to_free")

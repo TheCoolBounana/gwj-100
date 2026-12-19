@@ -1,7 +1,7 @@
 extends Label
 
 const TUTORIAL_TEXTS = [
-	"Press W/A/S/D to orient yourself\nand Space to move in that direction",
+	"Press W/A/S/D to orient yourself\nand Space to wiggle in that direction",
 	"Your jetpack is here →\nIt allows you to\ntravel quickly."
 ]
 
