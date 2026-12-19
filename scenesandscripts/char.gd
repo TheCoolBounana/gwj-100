@@ -44,11 +44,18 @@ func _physics_process(_delta: float) -> void:
 		$jetpack_boost.volume_db = -80.0
 		
 		if platformer_char and !platformer_char.is_inside_tree() and platformer_scene_loaded:
+			#^^^ planet exiting clause
 			in_platformer_mode = false
 			platformer_scene_loaded = false
 			our_planet = null
 			platformer_char = null
+			
+			#reset velocity on planet exit
+			velocity = Vector2.ZERO
+			
+			
 		elif platformer_char:
+			has_jetpack = platformer_char.has_jetpack
 			jetpack_juice = platformer_char.jetpack_juice
 		
 		return
@@ -181,3 +188,5 @@ func _on_interaction_area_body_entered(body: Node2D) -> void:
 		platformer_char = body.platformer.get_node("char")
 		platformer_char.jetpack_juice = jetpack_juice
 		platformer_scene_loaded = true
+		
+		platformer_char.has_jetpack = has_jetpack
