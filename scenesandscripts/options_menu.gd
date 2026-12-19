@@ -16,8 +16,10 @@ func enable(is_title):
 	
 	if is_title:
 		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.set_text("Back")
+		$CanvasLayer/MarginContainer/VBoxContainer/CustomSeed.visible = true
 	else:
 		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.set_text("Resume")
+		$CanvasLayer/MarginContainer/VBoxContainer/CustomSeed.visible = false
 	
 func disable():
 	$CanvasLayer.visible = false
@@ -30,6 +32,14 @@ func _sfx_volume_dragged(value):
 	AudioServer.set_bus_volume_db(sfx_index, (-80 + (value * 0.8)))
 		
 func _back_pressed():
+	var custom_seed_text = $CanvasLayer/MarginContainer/VBoxContainer/CustomSeed/LineEdit.text
+	var custom_seed_int = int(custom_seed_text)
+	
+	if custom_seed_int == 0:
+		custom_seed_int = custom_seed_text.hash()
+	
+	$"..".setting_custom_seed = custom_seed_int
+	
 	if is_title_screen:
 		back_pressed_on_title.emit()
 	else:
