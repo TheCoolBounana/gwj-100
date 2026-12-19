@@ -1,9 +1,12 @@
 extends Attractable
 
+##gameplay consts##
+const jetpack_depletion_speed = 2.0
+
 ##gameplay vars##
 var has_jetpack = true
 var jetpack_juice = 100.0
-var jetpack_depletion_speed = 1.0
+
 var jetpack_is_boosting = false
 var jumping = false
 
@@ -70,7 +73,14 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	if has_jetpack:
-		if Input.is_action_pressed("boost") and !jumping:
+		if Input.is_action_just_pressed("boost") and jetpack_juice <= 0:
+			$jetpack_failure.pitch_scale = 0.75 + randf() * 0.25
+			$jetpack_failure.play()
+			jetpack_is_boosting = true
+			await get_tree().create_timer(1.0).timeout
+			jetpack_is_boosting = false
+			
+		elif Input.is_action_pressed("boost") and jetpack_juice > 0 and !jumping:
 			jetpack_juice -= jetpack_depletion_speed * _delta
 			
 			$jetpack_boost.volume_db = -20.0

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="4_mca0s"]
 [ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="6_cvikc"]
 [ext_resource type="Texture2D" uid="uid://dqmx7wu67035u" path="res://sprites/straps.png" id="6_fhesb"]
+[ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="8_dep7r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q40m7"]
 size = Vector2(8, 4)
@@ -262,3 +263,7 @@ amount = 2
 process_material = SubResource("ParticleProcessMaterial_fhesb")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=174616520]
+
+[node name="jetpack_failure" type="AudioStreamPlayer" parent="." unique_id=243164732]
+stream = ExtResource("8_dep7r")
+volume_db = -10.0

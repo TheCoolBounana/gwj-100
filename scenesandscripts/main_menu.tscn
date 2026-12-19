@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpljnnjttepvj"]
 
-[ext_resource type="Texture2D" uid="uid://b274iysgoddl6" path="res://sprites/gui/placeholder_logo.png" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://mvcw4prkb0xi" path="res://scenesandscripts/main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://bn438u7olwrmv" path="res://sprites/new_logo.png" id="2_licit"]
 [ext_resource type="PackedScene" uid="uid://oxgiivwv54mf" path="res://scenesandscripts/image_button.tscn" id="4_srqdy"]
 
 [node name="MainMenu" type="Control" unique_id=1931866261]
@@ -25,7 +25,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("1_06t4h")
+texture = ExtResource("2_licit")
 expand_mode = 2
 stretch_mode = 5
 

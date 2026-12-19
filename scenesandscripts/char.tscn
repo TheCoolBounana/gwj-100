@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cs3kjrqkrrpdc" path="res://sprites/jetpack.png" id="3_3u3jc"]
 [ext_resource type="Texture2D" uid="uid://dqmx7wu67035u" path="res://sprites/straps.png" id="4_prgex"]
 [ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="5_ja5xy"]
+[ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="6_dohfe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
 atlas = ExtResource("1_rw63m")
@@ -216,6 +217,10 @@ shape = SubResource("RectangleShape2D_dohfe")
 stream = ExtResource("5_ja5xy")
 volume_db = -80.0
 autoplay = true
+
+[node name="jetpack_failure" type="AudioStreamPlayer" parent="." unique_id=2134797944]
+stream = ExtResource("6_dohfe")
+volume_db = -10.0
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1638060831]
 
