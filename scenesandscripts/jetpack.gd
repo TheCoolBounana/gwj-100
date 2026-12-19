@@ -63,8 +63,8 @@ func _process(_delta: float) -> void:
 	
 
 func lil_boost():
-	#if is_initial_state:
-	#	return
+	if juice <= 0.0:
+		return
 	
 	boosting = true
 	if !is_initial_state:

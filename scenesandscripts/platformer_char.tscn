@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="8_dep7r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q40m7"]
-size = Vector2(8, 4)
+size = Vector2(8, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r41gs"]
 atlas = ExtResource("3_0wol1")
@@ -64,7 +64,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_prgex")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"swim",
 "speed": 10.0
 }, {
@@ -84,11 +84,6 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 10.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"wiggle",
-"speed": 5.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_fhesb"]
@@ -199,18 +194,18 @@ gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_prgex")
 
 [node name="platformer_char" type="CharacterBody2D" unique_id=380671695 groups=["char"]]
-collision_mask = 3
+collision_mask = 35
 script = ExtResource("1_q40m7")
 metadata/_custom_type_script = "uid://c0w7xsnhhluw7"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545495232]
-position = Vector2(0, 6)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_q40m7")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1021000400]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_fhesb")
-animation = &"idle"
+animation = &"swim"
 
 [node name="fx" type="Node2D" parent="sprite" unique_id=1911282235]
 position = Vector2(0, 1.5)

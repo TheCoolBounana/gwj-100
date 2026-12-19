@@ -7,7 +7,7 @@ const STATIC_SEED = 500
 
 const SOLAR_SYSTEM_MAX_SIZE = 2000
 const CHUNK_SIZE = 2000
-const SPAWN_EXCLUSION_RADIUS = 500
+const SPAWN_EXCLUSION_RADIUS = 2000
 
 const PLANET_COUNT_MIN = 2
 const PLANET_COUNT_MAX = 4
@@ -53,7 +53,7 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 						#print("can't gnerate cuz chunk %s has a system too close!" % coords)
 						can_generate = false
 						break
-				elif abs((solarsystem_abs_pos - Vector2.ZERO)).length() <= SPAWN_EXCLUSION_RADIUS:
+				elif abs(solarsystem_abs_pos).length() <= SPAWN_EXCLUSION_RADIUS:
 					can_generate = false
 					break
 	

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bi1qkx045tc41"]
+
+[ext_resource type="Texture2D" uid="uid://d3b3041wwpxxb" path="res://sprites/destructible_block.png" id="1_5p6qb"]
+[ext_resource type="Script" uid="uid://pimlgc5dlsgi" path="res://scenesandscripts/destructible_block.gd" id="1_s5kw4"]
+[ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="3_i8hm1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8hm1"]
+size = Vector2(10, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5kw4"]
+size = Vector2(8, 8)
+
+[node name="destructible_block" type="StaticBody2D" unique_id=2107780221]
+collision_layer = 32
+script = ExtResource("1_s5kw4")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=702539944]
+texture_filter = 1
+texture = ExtResource("1_5p6qb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="detection_area" type="Area2D" parent="." unique_id=1561093252]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=133639088]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_i8hm1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1728597502]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_s5kw4")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="." unique_id=1404724649]
+stream = ExtResource("3_i8hm1")
+bus = &"SFX"
+
+[connection signal="body_entered" from="detection_area" to="." method="_on_detection_area_body_entered"]

@@ -71,8 +71,8 @@ size = Vector2(12, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ol6xp"]
 size = Vector2(8, 8)
 
-[node name="jetpack" type="CharacterBody2D" unique_id=1344680079]
-collision_layer = 0
+[node name="jetpack" type="CharacterBody2D" unique_id=1344680079 groups=["jetpack"]]
+collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_ol6xp")
 metadata/_custom_type_script = "uid://c0w7xsnhhluw7"

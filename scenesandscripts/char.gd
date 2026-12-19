@@ -52,6 +52,7 @@ func _physics_process(_delta: float) -> void:
 			
 			#reset velocity on planet exit
 			velocity = Vector2.ZERO
+			$AudioListener2D.make_current()
 			
 			
 		elif platformer_char:
@@ -110,6 +111,7 @@ func _physics_process(_delta: float) -> void:
 			$sprite/jetpack.play("normal")
 	else:
 		jetpack_is_boosting = false
+		$jetpack_boost.volume_db -= _delta * 80.0
 		if Input.is_action_just_pressed("boost"):
 			velocity += input_dir * normal_speed_boost
 		#elif Input.is_action_pressed("boost"):
@@ -136,7 +138,8 @@ func _physics_process(_delta: float) -> void:
 			n_jetpack.global_position = global_position + (input_dir * throw_boost) + throw_offset
 			n_jetpack.velocity = input_dir * throw_boost + velocity
 			n_jetpack.juice = jetpack_juice
-			velocity += -input_dir * throw_boost
+			
+			velocity -= n_jetpack.velocity
 			
 	
 	get_node("../HUD/juice").visible = has_jetpack
