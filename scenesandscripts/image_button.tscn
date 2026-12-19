@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cgqus8yphrq44" path="res://sprites/gui/button_placeholdefr.png" id="2_rpsg8"]
 
 [node name="ImageButton" type="TextureButton" unique_id=1066946870]
+process_mode = 3
 texture_filter = 1
 custom_minimum_size = Vector2(80, 15)
 size_flags_horizontal = 4

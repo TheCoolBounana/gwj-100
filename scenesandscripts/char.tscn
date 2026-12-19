@@ -216,6 +216,7 @@ shape = SubResource("RectangleShape2D_dohfe")
 stream = ExtResource("5_ja5xy")
 volume_db = -80.0
 autoplay = true
+bus = &"SFX"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1638060831]
 

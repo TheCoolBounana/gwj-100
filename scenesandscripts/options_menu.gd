@@ -1,0 +1,38 @@
+extends Control
+
+signal back_pressed
+signal back_pressed_on_title
+
+var is_title_screen = false
+
+var music_index = AudioServer.get_bus_index("Music")
+var sfx_index = AudioServer.get_bus_index("SFX")
+
+func set_is_title(is_title):
+	is_title_screen = is_title
+	
+	if is_title:
+		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.button_text = "Back"
+	else:
+		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.button_text = "Resume"
+
+func _volume_dragged(value):
+	AudioServer.set_bus_volume_db(music_index, (-80 + (value * 0.8)))
+		
+func _sfx_volume_dragged(value):
+	AudioServer.set_bus_volume_db(sfx_index, (-80 + (value * 0.8)))
+		
+func _back_pressed():
+	if is_title_screen:
+		back_pressed_on_title.emit()
+	else:
+		back_pressed.emit()
+		
+func _ready():
+	$CanvasLayer.visible = false
+	
+	var music_volume = AudioServer.get_bus_volume_db(music_index)
+	var sfx_volume = AudioServer.get_bus_volume_db(sfx_index)
+	$CanvasLayer/MarginContainer/VBoxContainer/MusicVolume/HSlider.value = (music_volume + 80) / 0.8
+	$CanvasLayer/MarginContainer/VBoxContainer/SFXVolume/HSlider.value = (sfx_volume + 80) / 0.8
+	

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://oxgiivwv54mf" path="res://scenesandscripts/image_button.tscn" id="4_srqdy"]
 
 [node name="MainMenu" type="Control" unique_id=1931866261]
+process_mode = 3
 layout_mode = 3
 anchor_right = 0.25
 anchor_bottom = 0.25

@@ -39,6 +39,7 @@ func start_game():
 		await fade_transition(true,0.5)
 		
 		$MainMenu.hide()
+		$OptionsButton.show()
 		$HUD.show()
 		
 		if current_menu_solar_system:
@@ -71,6 +72,7 @@ func main_menu():
 	await fade_transition(true,0)
 	
 	$HUD.hide()
+	$OptionsButton.hide()
 	$MainMenu.show()
 	
 	if get_node_or_null("char"):

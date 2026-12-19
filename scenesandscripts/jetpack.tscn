@@ -120,5 +120,6 @@ shape = SubResource("RectangleShape2D_ol6xp")
 [node name="jetpack_boost" type="AudioStreamPlayer2D" parent="." unique_id=1231165171]
 stream = ExtResource("3_5t0jo")
 autoplay = true
+bus = &"SFX"
 
 [connection signal="body_entered" from="equip_area" to="." method="_on_equip_area_body_entered"]
