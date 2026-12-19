@@ -73,13 +73,20 @@ func _process(delta: float) -> void:
 			var load_chunk_offset = i - 4 # -2 to 2
 			var chunk_to_load = curr_chunk + load_chunk_offset
 			
-			var half_screen_size = $"../..".size.x / 2
+			#var half_screen_size = $"../..".size.x / 2
 			
-			if not generate_chunk(chunk_to_load):
-				var chunk_left_abs_pos = chunk_to_load * CHUNK_SIZE
-				var chunk_right_abs_pos = (chunk_to_load + 1) * CHUNK_SIZE
+			
+			#ok this works?
+			#sorry yifu it seems like we only have to load the chunk if it didnt exist prior
+			#since we're not unloading anything i guess
+			#ok now we gotta implement aliens... ugh
+			
+			if generate_chunk(chunk_to_load):
+				#var chunk_left_abs_pos = chunk_to_load * CHUNK_SIZE
+				#var chunk_right_abs_pos = (chunk_to_load + 1) * CHUNK_SIZE
 				
-				if abs(chunk_left_abs_pos - c.position.x) > half_screen_size and abs(chunk_right_abs_pos - c.position.x) > half_screen_size:
-					load_chunk(chunk_to_load)
+				# i think this line was causing trouble vvv
+				#if abs(chunk_left_abs_pos - c.position.x) > half_screen_size and abs(chunk_right_abs_pos - c.position.x) > half_screen_size:
+				load_chunk(chunk_to_load)
 		
 		
