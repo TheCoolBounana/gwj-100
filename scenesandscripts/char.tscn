@@ -217,6 +217,7 @@ shape = SubResource("RectangleShape2D_dohfe")
 stream = ExtResource("5_ja5xy")
 volume_db = -80.0
 autoplay = true
+bus = &"SFX"
 
 [node name="jetpack_failure" type="AudioStreamPlayer" parent="." unique_id=2134797944]
 stream = ExtResource("6_dohfe")

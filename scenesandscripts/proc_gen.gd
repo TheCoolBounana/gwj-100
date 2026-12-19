@@ -2,7 +2,7 @@ extends Node
 
 var seed = 500
 
-const USE_RANDOM_SEED = false
+const USE_RANDOM_SEED = true
 const STATIC_SEED = 500
 
 const SOLAR_SYSTEM_MAX_SIZE = 2000
@@ -17,6 +17,7 @@ var solar_system_scene = preload("res://scenesandscripts/solar_system.tscn")
 var enable_generation = false
 
 var generated_chunks = {}
+var generated_chunk_nodes = {}
 
 func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 	#print("GENERATING CHUNK: %s" % Vector2(x_chunk_coord, y_chunk_coord))
@@ -64,16 +65,21 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 		#print("	generated a solar system at: %s" % solarsystem_abs_pos)
 	
 		generated_chunks[chunk_coord] = solarsystem_abs_pos
+		generated_chunk_nodes[chunk_coord] = solar_system
 	else:
 		generated_chunks[chunk_coord] = null
 	
 func start_generation(custom_seed):
 	if not USE_RANDOM_SEED:
+		print("using static seed " + str(STATIC_SEED))
 		seed = STATIC_SEED
 	elif custom_seed:
+		print("using custom seed " + str(custom_seed))
 		seed = custom_seed
 	else:
-		seed = randi_range(0,100000)
+		var random_seed = randi_range(0,100000)
+		print("using random seed " + str(random_seed))
+		seed = random_seed
 		
 	enable_generation = true
 	
@@ -82,6 +88,7 @@ func stop_generation():
 	
 func reset_all():
 	generated_chunks = {}
+	generated_chunk_nodes = {}
 	
 	for i in get_children():
 		i.queue_free()
@@ -100,3 +107,19 @@ func _process(_delta: float) -> void:
 				
 				if not generated_chunks.has(target_chunk_pos):
 					generate_chunk(target_chunk_pos.x, target_chunk_pos.y)
+					
+		#despawning faraway chunks (relative chunks -6 and 6)
+		
+		for i in 13:
+			for j in 13:
+				var x = i - 6
+				var y = j - 6
+				
+				if abs(x) == 6 or abs(y) == 6:	
+					var target_chunk_pos = current_chunk_pos + Vector2(x, y)
+					
+					if generated_chunks.has(target_chunk_pos) and generated_chunks[target_chunk_pos] != null:
+						generated_chunk_nodes[target_chunk_pos].queue_free()
+						
+						generated_chunks.erase(target_chunk_pos)
+						generated_chunk_nodes.erase(target_chunk_pos)

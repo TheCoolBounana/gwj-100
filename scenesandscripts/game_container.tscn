@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cv3y84ru64h78" path="res://scenesandscripts/main.tscn" id="1_8nb52"]
 
 [node name="GameContainer" type="SubViewportContainer" unique_id=1919862458]
+process_mode = 3
 texture_filter = 1
 offset_right = 160.0
 offset_bottom = 128.0
@@ -15,3 +16,4 @@ size = Vector2i(320, 256)
 render_target_update_mode = 4
 
 [node name="Main" parent="SubViewport" unique_id=601820186 instance=ExtResource("1_8nb52")]
+process_mode = 1

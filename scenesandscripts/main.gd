@@ -9,6 +9,8 @@ var tutorial_scene = preload("res://scenesandscripts/tutorial.tscn")
 var current_menu_solar_system = null
 var start_button_cooldown = false
 
+var setting_custom_seed = null
+
 @onready var camera = $Camera2D
 
 var FADE_COLOR_TRANSPARENT = Color.from_rgba8(20,18,29,0)
@@ -39,6 +41,7 @@ func start_game():
 		await fade_transition(true,0.5)
 		
 		$MainMenu.hide()
+		$OptionsButton.show()
 		$HUD.show()
 		
 		if current_menu_solar_system:
@@ -61,7 +64,7 @@ func start_game():
 		camera.offset = Vector2.ZERO
 		
 		$music.in_main_menu = false
-		$ProcGen.start_generation(null)
+		$ProcGen.start_generation(setting_custom_seed)
 		$HUD.visible = true
 		
 		fade_transition(false,0.5)
@@ -71,6 +74,7 @@ func main_menu():
 	await fade_transition(true,0)
 	
 	$HUD.hide()
+	$OptionsButton.hide()
 	$MainMenu.show()
 	
 	if get_node_or_null("char"):
@@ -106,7 +110,7 @@ func game_over(star_color,death_message_id):
 	var death_screen = death_screen_scene.instantiate()
 	
 	add_child(death_screen)
-	move_child(death_screen,1000)
+	move_child(death_screen,10)
 	
 	await death_screen.show_death_screen(star_color,death_message_id)
 	

@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://djd3sg0wv5xni"]
+
+[ext_resource type="Script" uid="uid://c15guxbvxo0s3" path="res://scenesandscripts/options_menu.gd" id="1_ocvdk"]
+[ext_resource type="Texture2D" uid="uid://b8rnxwt3feq8t" path="res://sprites/gui/slider.png" id="2_g7e2j"]
+[ext_resource type="PackedScene" uid="uid://oxgiivwv54mf" path="res://scenesandscripts/image_button.tscn" id="2_n0kma"]
+[ext_resource type="Texture2D" uid="uid://btfbl0nrmt5c7" path="res://sprites/gui/slider_selected.png" id="3_s03tj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s03tj"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15294118, 0.88235295, 0.9647059, 1)
+corner_detail = 3
+
+[node name="OptionsMenu" type="Control" unique_id=2063766618]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ocvdk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1230875951]
+layer = 5000
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1362787972]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=376504654]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1012864532]
+layout_mode = 2
+alignment = 1
+
+[node name="TopText" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=745087692]
+texture_filter = 1
+layout_mode = 2
+text = "Options"
+horizontal_alignment = 1
+
+[node name="Padding1" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=427537957]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MusicVolume" type="HSplitContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1440500704]
+layout_mode = 2
+accessibility_region = true
+split_offsets = PackedInt32Array(29)
+dragging_enabled = false
+split_offset = 29
+
+[node name="OptionText" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/MusicVolume" unique_id=336615789]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Music"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/VBoxContainer/MusicVolume" unique_id=1225151480]
+layout_mode = 2
+accessibility_name = "Music Volume"
+theme_override_icons/grabber = ExtResource("2_g7e2j")
+theme_override_icons/grabber_highlight = ExtResource("3_s03tj")
+value = 100.0
+
+[node name="SFXVolume" type="HSplitContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=849398066]
+layout_mode = 2
+accessibility_region = true
+split_offsets = PackedInt32Array(29)
+dragging_enabled = false
+split_offset = 29
+
+[node name="OptionText" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/SFXVolume" unique_id=1608829895]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/MarginContainer/VBoxContainer/SFXVolume" unique_id=1846201762]
+layout_mode = 2
+accessibility_name = "Music Volume"
+theme_override_icons/grabber = ExtResource("2_g7e2j")
+theme_override_icons/grabber_highlight = ExtResource("3_s03tj")
+value = 100.0
+
+[node name="CustomSeed" type="HSplitContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=134833525]
+layout_mode = 2
+accessibility_region = true
+split_offsets = PackedInt32Array(40)
+dragging_enabled = false
+split_offset = 40
+
+[node name="OptionText" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/CustomSeed" unique_id=1998470056]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Level Generation Seed"
+horizontal_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/MarginContainer/VBoxContainer/CustomSeed" unique_id=1473239638]
+layout_mode = 2
+theme_override_colors/selection_color = Color(0.15294118, 0.88235295, 0.9647059, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_s03tj")
+placeholder_text = "Using random seed"
+
+[node name="Padding2" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=512613324]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="BackButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1066946870 instance=ExtResource("2_n0kma")]
+layout_mode = 2
+button_text = "Back"
+
+[connection signal="value_changed" from="CanvasLayer/MarginContainer/VBoxContainer/MusicVolume/HSlider" to="." method="_volume_dragged"]
+[connection signal="value_changed" from="CanvasLayer/MarginContainer/VBoxContainer/SFXVolume/HSlider" to="." method="_sfx_volume_dragged"]
+[connection signal="pressed2" from="CanvasLayer/MarginContainer/VBoxContainer/BackButton" to="." method="_back_pressed"]
