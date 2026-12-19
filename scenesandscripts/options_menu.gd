@@ -8,13 +8,20 @@ var is_title_screen = false
 var music_index = AudioServer.get_bus_index("Music")
 var sfx_index = AudioServer.get_bus_index("SFX")
 
-func set_is_title(is_title):
+func enable(is_title):
+	$CanvasLayer.visible = true
+	$"../music".in_game_menu = true
+	
 	is_title_screen = is_title
 	
 	if is_title:
-		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.button_text = "Back"
+		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.set_text("Back")
 	else:
-		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.button_text = "Resume"
+		$CanvasLayer/MarginContainer/VBoxContainer/BackButton.set_text("Resume")
+	
+func disable():
+	$CanvasLayer.visible = false
+	$"../music".in_game_menu = false
 
 func _volume_dragged(value):
 	AudioServer.set_bus_volume_db(music_index, (-80 + (value * 0.8)))
