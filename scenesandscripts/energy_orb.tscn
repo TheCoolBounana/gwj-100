@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://baps0w2g1qgyp"]
+
+[ext_resource type="Script" uid="uid://bfwr3bc1kaxmu" path="res://scenesandscripts/energy_orb.gd" id="1_tuxir"]
+[ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="2_4ixcg"]
+
+[sub_resource type="Gradient" id="Gradient_46ao5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w14fj"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_46ao5")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.50427353)
+
+[node name="orb" type="Sprite2D" unique_id=993609999]
+texture = SubResource("GradientTexture2D_w14fj")
+script = ExtResource("1_tuxir")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="." unique_id=1842398001]
+stream = ExtResource("2_4ixcg")
+pitch_scale = 0.01
+autoplay = true

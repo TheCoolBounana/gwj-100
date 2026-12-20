@@ -18,6 +18,13 @@
 [ext_resource type="AudioStream" uid="uid://d27fp3lag1r5w" path="res://sounds/enter.wav" id="16_f0r8j"]
 [ext_resource type="AudioStream" uid="uid://dgpin368nkl13" path="res://sounds/exit.wav" id="17_gkomi"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_gkomi"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_gkomi"]
+events = [SubResource("InputEventKey_gkomi")]
+
 [node name="Main" type="Node2D" unique_id=601820186]
 script = ExtResource("1_0iwm0")
 
@@ -146,6 +153,8 @@ anchor_right = 1.0
 offset_left = -10.0
 offset_bottom = 10.0
 grow_horizontal = 0
+shortcut = SubResource("Shortcut_gkomi")
+shortcut_in_tooltip = false
 texture_normal = ExtResource("6_28noh")
 
 [node name="OptionsMenu" parent="." unique_id=2063766618 instance=ExtResource("11_seiwl")]

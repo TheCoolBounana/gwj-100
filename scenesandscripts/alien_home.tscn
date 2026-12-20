@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d3nqcp8dxlth0" path="res://sprites/alien_house_fg.png" id="2_2oaeg"]
 [ext_resource type="Texture2D" uid="uid://c0n0f171sudv2" path="res://sprites/alien_house_walls.png" id="3_a0xes"]
 [ext_resource type="PackedScene" uid="uid://bi1qkx045tc41" path="res://scenesandscripts/destructible_block.tscn" id="5_a0xes"]
+[ext_resource type="PackedScene" uid="uid://k7ltvxked2dd" path="res://scenesandscripts/barrel.tscn" id="6_xgx0k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2oaeg"]
 size = Vector2(61, 10)
@@ -20,10 +21,11 @@ script = ExtResource("1_2oaeg")
 [node name="modulated_items" type="Node2D" parent="." unique_id=1994464254]
 
 [node name="bg" type="Sprite2D" parent="modulated_items" unique_id=1521763005]
-z_index = -1
+z_index = -3
 texture = ExtResource("1_qjjea")
 
 [node name="fg" type="Sprite2D" parent="modulated_items" unique_id=657606996]
+z_index = 2
 texture = ExtResource("2_2oaeg")
 
 [node name="walls" type="Sprite2D" parent="modulated_items" unique_id=169208686]
@@ -112,5 +114,14 @@ offset_right = 112.0
 offset_bottom = 23.0
 scale = Vector2(0.5, 0.5)
 text = "F - throw jetpack"
+
+[node name="barrel" parent="." unique_id=104687992 instance=ExtResource("6_xgx0k")]
+position = Vector2(-16, 40)
+
+[node name="barrel2" parent="." unique_id=546079839 instance=ExtResource("6_xgx0k")]
+position = Vector2(0, 40)
+
+[node name="barrel3" parent="." unique_id=419175566 instance=ExtResource("6_xgx0k")]
+position = Vector2(24, 40)
 
 [connection signal="body_entered" from="interiordetector" to="." method="_on_interiordetector_body_entered"]

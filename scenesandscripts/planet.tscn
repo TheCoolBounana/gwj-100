@@ -25,6 +25,7 @@ load_path = "res://.godot/imported/test_planet.png-961fef1fbf5f6d572489b28d28bf1
 radius = 1024.0
 
 [node name="Planet" type="CharacterBody2D" unique_id=540666400 groups=["planet"]]
+z_index = -2
 collision_layer = 2
 collision_mask = 0
 platform_on_leave = 2

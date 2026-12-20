@@ -37,6 +37,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	get_node("../HUD/juice").value = jetpack_juice
+	get_node("../HUD/juice").visible = has_jetpack
 	
 	if in_platformer_mode:
 		global_position = our_planet.global_position
@@ -143,7 +144,7 @@ func _physics_process(_delta: float) -> void:
 			velocity -= n_jetpack.velocity
 			
 	
-	get_node("../HUD/juice").visible = has_jetpack
+	
 	$sprite/fx/lights.visible = jetpack_is_boosting
 	$sprite/fx/Lparticles.emitting = jetpack_is_boosting
 	$sprite/fx/Rparticles.emitting = jetpack_is_boosting

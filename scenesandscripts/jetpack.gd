@@ -84,3 +84,8 @@ func _on_equip_area_body_entered(body: Node2D) -> void:
 			body.has_jetpack = true
 			body.jetpack_juice = juice
 			queue_free()
+
+func flash():
+	modulate = Color(8, 8, 8, 8)
+	await get_tree().create_timer(0.1).timeout
+	modulate = Color(1, 1, 1, 1)
