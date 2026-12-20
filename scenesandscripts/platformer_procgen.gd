@@ -46,7 +46,7 @@ func generate_chunk(id: int):
 	if id in chunks:
 		return false
 		
-	print("GENERATING CHUNK", id)
+	#print("GENERATING CHUNK", id)
 	
 	var rng = RandomNumberGenerator.new()
 	
@@ -70,7 +70,7 @@ func generate_chunk(id: int):
 	return true
 
 func load_chunk(id: int):
-	print("LOADING CHUNK", id)
+	#print("LOADING CHUNK", id)
 	
 	var cells = []
 	

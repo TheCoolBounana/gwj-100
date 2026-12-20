@@ -5,8 +5,9 @@ var rng = RandomNumberGenerator.new()
 var planet_mass = 32
 var CHAOS = 0.01
 
-func initialize(seed: int, c: Color):
-	$tiles.modulate = c
+func initialize(seed: int, planet_color: Color, sun_color: Color):
+	$tiles.modulate = planet_color
+	$Sun/SunPath.set_color(sun_color)
 	$procgen.initialize(seed, CHAOS)
 	$char.set_physics_process(false)
 
@@ -41,6 +42,8 @@ func appear():
 	
 
 func leave():
+	$"../../../../music".on_planet = false
+	
 	$char.set_physics_process(false)
 	$char.position.y = -164
 	set_process(false)

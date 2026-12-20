@@ -192,6 +192,7 @@ func _on_interaction_area_body_entered(body: Node2D) -> void:
 		
 		in_platformer_mode = true
 		our_planet = body
+		$"../music".on_planet = true
 		
 		get_node("../enter_planet").play()
 		body.generate_platformer_world()

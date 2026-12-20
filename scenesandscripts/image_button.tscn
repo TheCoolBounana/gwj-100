@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1o1da8gw6qgr" path="res://scenesandscripts/image_button.gd" id="1_pudt3"]
 [ext_resource type="Texture2D" uid="uid://cgqus8yphrq44" path="res://sprites/gui/button_placeholdefr.png" id="2_rpsg8"]
+[ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="3_l6iaq"]
 
 [node name="ImageButton" type="TextureButton" unique_id=1066946870]
 process_mode = 3
@@ -25,5 +26,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 minimum_font_size = 4
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=414495613]
+stream = ExtResource("3_l6iaq")
+volume_db = 7.563
+pitch_scale = 2.6
+bus = &"SFX"
 
 [connection signal="pressed" from="." to="." method="on_click"]

@@ -1,6 +1,7 @@
 extends Control
 
 func _clicked():
+	$AudioStreamPlayer2D.play()
 	get_parent().visible = false
 	$"../../OptionsMenu/".enable(false)
 	get_tree().paused = true
