@@ -30,7 +30,7 @@ func appear():
 	get_node("../..").scale = Vector2(0.3, 0.3)
 	var t = get_tree().create_tween()
 	#cute visual effect?
-	t.tween_property(get_node("../.."), "scale", Vector2(0.95, 0.95), 0.7)
+	t.tween_property(get_node("../.."), "scale", Vector2(0.95, 0.95), 2.0)
 	await t.finished
 	get_node("../..").scale = Vector2.ONE
 	$char.set_physics_process(true)

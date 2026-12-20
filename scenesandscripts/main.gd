@@ -102,6 +102,7 @@ func main_menu():
 func game_over(star_color,death_message_id):
 	camera.reparent(self)
 	
+	$death.play()
 	$music.in_death_screen = true
 	
 	$ProcGen.stop_generation()
