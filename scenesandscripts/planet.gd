@@ -4,6 +4,7 @@ var orbit_center: Vector2 = Vector2.ZERO #please be editable from the other scri
 var orbit_radius: int = 0
 var orbit_speed = 0.05 # positive values go clockwise, negative go counterclockwise
 var color = Color(1, 1, 1, 1)
+var sun_color = Color(1, 1, 1, 1)
 
 @onready var platformer_container = get_node_or_null("../../../platformer/platformercontainer/viewport")
 @onready var platformer = preload("res://scenesandscripts/platformer.tscn")
@@ -11,7 +12,7 @@ var color = Color(1, 1, 1, 1)
 var SEED = 0
 var CHAOS = 0.02
 
-func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color, random_seed: int):
+func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String, color_rgb: Color, random_seed: int, s_color: Color):
 	mass = planet_radius * 0.5
 	$CollisionShape2D.shape.radius = planet_radius
 	
@@ -29,6 +30,7 @@ func initialize(planet_radius: int, atmosphere_radius: int, texture_name: String
 	var offsets = PackedFloat32Array([0,size_ratio - 0.01,size_ratio,weird_scaling_factor])
 	
 	color = color_rgb
+	sun_color = s_color
 	$sprite.modulate = color_rgb
 	
 	gradient.set_offsets(offsets)
@@ -60,7 +62,7 @@ func generate_platformer_world():
 		platformer.CHAOS = CHAOS
 		platformer.planet_mass = mass
 		
-		platformer.initialize(SEED,color)
+		platformer.initialize(SEED, color, sun_color)
 
 func load_platformer_world():
 	platformer_container.call_deferred("add_child", platformer)

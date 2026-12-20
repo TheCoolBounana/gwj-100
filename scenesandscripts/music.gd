@@ -28,7 +28,19 @@ func _process(d: float) -> void:
 		fade(0.1, $"04", -5.0)
 	elif in_game_menu == true:
 		pass
-	elif char_node:
+	elif on_planet == true and char_node:
+		has_jetpack = char_node.has_jetpack
+		fade(d, $"03", -60.0)
+		
+		if !has_jetpack:
+			fade(d, $"01", -20.0)
+			fade(d, $"04", -10.0)
+			fade(d, $"02", 10.0)
+		else:
+			fade(d, $"01", 20.0)
+			fade(d, $"04", 10.0)
+			fade(d, $"02", -10.0)
+	elif on_planet == false and char_node:
 		near_star = char_node.mus_is_near_star
 		has_jetpack = char_node.has_jetpack
 		is_boosting = char_node.jetpack_is_boosting
@@ -59,8 +71,6 @@ func _process(d: float) -> void:
 		
 	else:
 		char_node = get_node_or_null("../char")
-		
-		
 
 
 func fade(delta: float, who: AudioStreamPlayer, how_much: float, maximum: float=0.0, minimum: float=-80.0):

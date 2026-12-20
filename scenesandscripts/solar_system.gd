@@ -70,8 +70,9 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 	
 	var star_radius = rng.randi_range(s.STAR_RADIUS_MIN,s.STAR_RADIUS_MAX)
 	var star_atmosphere_radius = star_radius + rng.randi_range(s.STAR_ATMOSPHERE_MIN,s.STAR_ATMOSPHERE_MAX)
+	var star_color = STAR_COLORS[rng.randi_range(0,len(STAR_COLORS) - 1)]
 	
-	star.initialize(star_radius,star_atmosphere_radius,STAR_COLORS[rng.randi_range(0,len(STAR_COLORS) - 1)])
+	star.initialize(star_radius,star_atmosphere_radius,star_color)
 	
 	add_child(star)
 	
@@ -109,7 +110,7 @@ func spawn_solar_system(star_pos: Vector2, number_planets: int, max_size: int, r
 			# place the planets at a random angle
 			planet.position = star_pos + Vector2.from_angle(rng.randf() * TAU) * current_orbit_radius
 		
-		planet.initialize(planet_radius,planet_atmosphere_radius,planet_sprite,planet_color,random_seed)
+		planet.initialize(planet_radius,planet_atmosphere_radius,planet_sprite,planet_color,random_seed,star_color)
 		add_child(planet)
 
 func _ready():

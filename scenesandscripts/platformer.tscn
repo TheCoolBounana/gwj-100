@@ -6,6 +6,37 @@
 [ext_resource type="Script" uid="uid://b7s8t8gvat65s" path="res://scenesandscripts/bg_stars.gd" id="2_dyi41"]
 [ext_resource type="Script" uid="uid://b8v1u1t6whf7l" path="res://scenesandscripts/platformer_procgen.gd" id="3_omagd"]
 [ext_resource type="PackedScene" uid="uid://bi1qkx045tc41" path="res://scenesandscripts/destructible_block.tscn" id="4_0e4b1"]
+[ext_resource type="Script" uid="uid://dt73d7dfx8pf4" path="res://scenesandscripts/sun_path.gd" id="7_uk0sc"]
+
+[sub_resource type="Curve2D" id="Curve2D_foxbq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 469, -33, 0, 0, 0, 0, 386, -83, 0, 0, 0, 0, 302, -120, 0, 0, 0, 0, 207, -156, 0, 0, 0, 0, 128, -178, 0, 0, 0, 0, 35, -184, 0, 0, 0, 0, -69, -180, 0, 0, 0, 0, -151, -154, 0, 0, 0, 0, -213, -132, 0, 0, 0, 0, -311, -96, 0, 0, 0, 0, -368, -47, 0, 0, 0, 0, -406, -20)
+}
+point_count = 12
+
+[sub_resource type="Gradient" id="Gradient_foxbq"]
+resource_local_to_scene = true
+colors = PackedColorArray(0.59084785, 0.35755688, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gkomi"]
+gradient = SubResource("Gradient_foxbq")
+width = 200
+height = 200
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_uk0sc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q1t5w"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_uk0sc")
+width = 1028
+height = 1028
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_uk0sc"]
 scenes/1/scene = ExtResource("4_0e4b1")
@@ -182,6 +213,36 @@ repeat_times = 4
 script = ExtResource("2_dyi41")
 star_amount = 700
 star_scale = 0.3
+
+[node name="DaylightBg" type="CanvasLayer" parent="." unique_id=2352953]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="DaylightBg" unique_id=977753774]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sun" type="CanvasLayer" parent="." unique_id=1121233290]
+
+[node name="SunPath" type="Path2D" parent="Sun" unique_id=673831931]
+position = Vector2(160, 128)
+scale = Vector2(0.75, 0.75)
+curve = SubResource("Curve2D_foxbq")
+script = ExtResource("7_uk0sc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Sun/SunPath" unique_id=96850771]
+position = Vector2(469, -33)
+rotation = -2.5994031
+
+[node name="SunColor" type="Sprite2D" parent="Sun/SunPath/PathFollow2D" unique_id=755758532]
+position = Vector2(0.57449424, 1.599639)
+texture = SubResource("GradientTexture2D_gkomi")
+
+[node name="PointLight2D" type="PointLight2D" parent="Sun/SunPath/PathFollow2D/SunColor" unique_id=1864996616]
+texture = SubResource("GradientTexture2D_q1t5w")
 
 [node name="char" parent="." unique_id=1381218412 instance=ExtResource("2_6sc6u")]
 
