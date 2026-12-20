@@ -53,6 +53,7 @@ func _physics_process(_delta: float) -> void:
 			#reset velocity on planet exit
 			velocity = Vector2.ZERO
 			$AudioListener2D.make_current()
+			get_node("../exit_planet").play()
 			
 			
 		elif platformer_char:
@@ -192,6 +193,7 @@ func _on_interaction_area_body_entered(body: Node2D) -> void:
 		in_platformer_mode = true
 		our_planet = body
 		
+		get_node("../enter_planet").play()
 		body.generate_platformer_world()
 		await body.load_platformer_world()
 		

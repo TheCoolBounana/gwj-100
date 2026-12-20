@@ -14,6 +14,9 @@
 [ext_resource type="AudioStream" uid="uid://cmxu7m3pgrkqs" path="res://sounds/music/04.wav" id="7_sbvr1"]
 [ext_resource type="PackedScene" uid="uid://djd3sg0wv5xni" path="res://scenesandscripts/options_menu.tscn" id="11_seiwl"]
 [ext_resource type="PackedScene" uid="uid://dpljnnjttepvj" path="res://scenesandscripts/main_menu.tscn" id="11_t7fqx"]
+[ext_resource type="AudioStream" uid="uid://rsggq0mr7fyp" path="res://sounds/thesunisadeadlylaserr.wav" id="15_mjg0a"]
+[ext_resource type="AudioStream" uid="uid://d27fp3lag1r5w" path="res://sounds/enter.wav" id="16_f0r8j"]
+[ext_resource type="AudioStream" uid="uid://dgpin368nkl13" path="res://sounds/exit.wav" id="17_gkomi"]
 
 [node name="Main" type="Node2D" unique_id=601820186]
 script = ExtResource("1_0iwm0")
@@ -159,6 +162,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.078431375, 0.078431375, 0.078431375, 0)
+
+[node name="death" type="AudioStreamPlayer" parent="." unique_id=1887953886]
+stream = ExtResource("15_mjg0a")
+pitch_scale = 0.9
+
+[node name="enter_planet" type="AudioStreamPlayer" parent="." unique_id=122796631]
+stream = ExtResource("16_f0r8j")
+pitch_scale = 0.4
+
+[node name="exit_planet" type="AudioStreamPlayer" parent="." unique_id=203604470]
+stream = ExtResource("17_gkomi")
+pitch_scale = 0.4
 
 [connection signal="start_clicked" from="MainMenu" to="." method="start_game"]
 [connection signal="button_down" from="OptionsButton/OptionsButton/Button" to="OptionsButton/OptionsButton" method="_clicked"]
