@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+func initialize(c: Color):
+	$modulated_items.modulate = c
 
 func _on_interiordetector_body_entered(body: Node2D) -> void:
 	if !body.is_in_group("char"):

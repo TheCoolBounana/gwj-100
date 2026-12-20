@@ -14,11 +14,13 @@ size = Vector2(96, 42)
 
 [node name="alien_home" type="StaticBody2D" unique_id=1085698383]
 texture_filter = 1
+collision_layer = 2
 script = ExtResource("1_2oaeg")
 
 [node name="modulated_items" type="Node2D" parent="." unique_id=1994464254]
 
 [node name="bg" type="Sprite2D" parent="modulated_items" unique_id=1521763005]
+z_index = -1
 texture = ExtResource("1_qjjea")
 
 [node name="fg" type="Sprite2D" parent="modulated_items" unique_id=657606996]
@@ -103,5 +105,12 @@ one_way_collision_direction = Vector2(0, -1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interiordetector" unique_id=891921260]
 position = Vector2(0, 20)
 shape = SubResource("RectangleShape2D_a0xes")
+
+[node name="placeholder_tutorial" type="Label" parent="." unique_id=6187133]
+offset_left = 72.0
+offset_right = 112.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "F - throw jetpack"
 
 [connection signal="body_entered" from="interiordetector" to="." method="_on_interiordetector_body_entered"]
