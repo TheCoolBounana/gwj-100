@@ -34,9 +34,9 @@ func generate_energy(jetpack: Node):
 		get_parent().add_child(n_energy, true)
 		n_energy.initialize(position, goal_pos, jetpack, 1.0)
 		await get_tree().create_timer(randf() * 0.1).timeout
-	
+
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("jetpack") and $sprite.modulate.a == 1.0:
+	if body.is_in_group("jetpack") and $sprite.modulate.a == 1.0 and body.juice < 100.0:
 		body.velocity *= 0.95
 		destroy(body)

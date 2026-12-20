@@ -18,6 +18,9 @@ func _ready() -> void:
 	scale = Vector2.ONE * (randf() * 0.25 + 0.75)
 
 func _process(_delta: float) -> void:
+	if not jp:
+		queue_free()
+		return
 	goal_pos = jp.global_position
 	global_position = lerp(global_position, goal_pos, lerp_weight * _delta)
 	
@@ -27,7 +30,8 @@ func _process(_delta: float) -> void:
 		finish()
 
 func finish():
-	jp.juice += value
+	if jp.juice < 100.0:
+		jp.juice += value
 	
 	jp.flash()
 	

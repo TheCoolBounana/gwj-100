@@ -36,7 +36,7 @@ func _ready() -> void:
 	mass = 0.5
 
 func _physics_process(_delta: float) -> void:
-	get_node("../HUD/juice").value = jetpack_juice
+	get_node("../HUD").set_juice_val(jetpack_juice)
 	get_node("../HUD/juice").visible = has_jetpack
 	
 	if in_platformer_mode:
@@ -88,11 +88,13 @@ func _physics_process(_delta: float) -> void:
 	#movement
 	if has_jetpack:
 		if Input.is_action_just_pressed("boost") and jetpack_juice <= 0:
+			jetpack_juice = -1
 			$jetpack_failure.pitch_scale = 0.75 + randf() * 0.25
 			$jetpack_failure.play()
 			jetpack_is_boosting = true
 			await get_tree().create_timer(1.0).timeout
 			jetpack_is_boosting = false
+			jetpack_juice = 0.0
 			
 		elif Input.is_action_pressed("boost") and jetpack_juice > 0:
 			jetpack_juice -= jetpack_depletion_speed * _delta

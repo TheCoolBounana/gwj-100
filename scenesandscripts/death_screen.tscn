@@ -36,6 +36,13 @@ theme_override_font_sizes/font_size = 8
 text = "death msg"
 horizontal_alignment = 1
 
+[node name="Score" type="Label" parent="GuiContainer/VBoxContainer" unique_id=191936985]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Distance traveled: "
+horizontal_alignment = 1
+
 [node name="Padding1" type="Panel" parent="GuiContainer/VBoxContainer" unique_id=1592419841]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2

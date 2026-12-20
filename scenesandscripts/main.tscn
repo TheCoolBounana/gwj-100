@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cnvstgsy1kx5g" path="res://sprites/planettextures/progress_bar_empty.png" id="3_0iwm0"]
 [ext_resource type="Script" uid="uid://b7s8t8gvat65s" path="res://scenesandscripts/bg_stars.gd" id="3_d4u7p"]
 [ext_resource type="Texture2D" uid="uid://d2xvohvtvulx0" path="res://sprites/planettextures/progress_bar.png" id="3_sbvr1"]
+[ext_resource type="Script" uid="uid://ba401tsjxqt4" path="res://scenesandscripts/hud.gd" id="3_vvvmy"]
 [ext_resource type="AudioStream" uid="uid://oveiy2gefqfl" path="res://sounds/music/01.wav" id="4_2ugc4"]
 [ext_resource type="Script" uid="uid://bp1oknkquuhy6" path="res://scenesandscripts/proc_gen.gd" id="4_fmoa6"]
 [ext_resource type="Script" uid="uid://moevcahvrgjq" path="res://scenesandscripts/music.gd" id="4_r6vai"]
@@ -67,12 +68,14 @@ star_scale = 0.3
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1661854062]
 layer = 100
-visible = false
+script = ExtResource("3_vvvmy")
 
 [node name="juice" type="TextureProgressBar" parent="HUD" unique_id=1112282604]
 offset_left = 2.0
 offset_right = 26.0
 offset_bottom = 256.0
+pivot_offset = Vector2(12, 128)
+step = 0.01
 value = 32.0
 fill_mode = 3
 texture_under = ExtResource("3_0iwm0")

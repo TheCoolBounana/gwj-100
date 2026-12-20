@@ -105,6 +105,7 @@ func game_over(star_color,death_message_id):
 	$death.play()
 	$music.in_death_screen = true
 	
+	var score = int($char.global_position.length())
 	$ProcGen.stop_generation()
 	$char.queue_free()
 	
@@ -113,7 +114,7 @@ func game_over(star_color,death_message_id):
 	add_child(death_screen)
 	move_child(death_screen,10)
 	
-	await death_screen.show_death_screen(star_color,death_message_id)
+	await death_screen.show_death_screen(star_color,death_message_id, score)
 	
 	$ProcGen.reset_all()
 
