@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mvcw4prkb0xi" path="res://scenesandscripts/main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://bn438u7olwrmv" path="res://sprites/new_logo.png" id="2_licit"]
+[ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="4_7tvjq"]
 [ext_resource type="PackedScene" uid="uid://oxgiivwv54mf" path="res://scenesandscripts/image_button.tscn" id="4_srqdy"]
 
 [node name="MainMenu" type="Control" unique_id=1931866261]
@@ -58,7 +59,59 @@ alignment = 1
 
 [node name="line1" type="Label" parent="CreditsScreen" unique_id=1284557409]
 layout_mode = 2
-text = "credit text here"
+theme_override_font_sizes/font_size = 11
+text = "Untitled Space Game"
+horizontal_alignment = 1
+
+[node name="line2" type="Label" parent="CreditsScreen" unique_id=914808738]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "by"
+horizontal_alignment = 1
+
+[node name="line3" type="Label" parent="CreditsScreen" unique_id=539282038]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "***REMOVED***"
+horizontal_alignment = 1
+
+[node name="line4" type="Label" parent="CreditsScreen" unique_id=1657067699]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "***REMOVED***"
+horizontal_alignment = 1
+
+[node name="Padding1" type="Panel" parent="CreditsScreen" unique_id=1049448917]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="line5" type="Label" parent="CreditsScreen" unique_id=1656102030]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "using"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CreditsScreen" unique_id=1109528965]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="CreditsScreen/HBoxContainer" unique_id=1831872381]
+layout_mode = 2
+texture = ExtResource("4_7tvjq")
+expand_mode = 2
+
+[node name="line5" type="Label" parent="CreditsScreen/HBoxContainer" unique_id=94198744]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Godot Engine 4.8"
+horizontal_alignment = 1
+
+[node name="Padding2" type="Panel" parent="CreditsScreen" unique_id=296852926]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="BackButton" parent="CreditsScreen" unique_id=294730536 instance=ExtResource("4_srqdy")]
 layout_mode = 2

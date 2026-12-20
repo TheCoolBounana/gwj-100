@@ -82,6 +82,7 @@ func _on_equip_area_body_entered(body: Node2D) -> void:
 			is_initial_state = false
 			
 			body.has_jetpack = true
+			body.get_node("jetpack_pickup").play()
 			body.jetpack_juice = juice
 			queue_free()
 
