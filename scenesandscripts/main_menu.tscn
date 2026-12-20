@@ -72,13 +72,13 @@ horizontal_alignment = 1
 [node name="line3" type="Label" parent="CreditsScreen" unique_id=539282038]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
-text = "***REMOVED***"
+text = "The Cool Bounana"
 horizontal_alignment = 1
 
 [node name="line4" type="Label" parent="CreditsScreen" unique_id=1657067699]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
-text = "***REMOVED***"
+text = "doingrandomstuff"
 horizontal_alignment = 1
 
 [node name="Padding1" type="Panel" parent="CreditsScreen" unique_id=1049448917]
