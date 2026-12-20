@@ -4,7 +4,7 @@ const lerp_weight = 30.0
 var goal_pos = Vector2.ZERO
 var start_pos = position
 
-var value = 1.0
+var value = 5.0
 var jp = null
 
 func initialize(pos: Vector2, end_pos: Vector2, jetpack: Node, val=1.0):

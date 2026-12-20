@@ -9,6 +9,7 @@ var jetpack_juice = 100.0
 
 var jetpack_is_boosting = false
 var jumping = false
+var jumping_in_air = false
 
 ##movement constants##
 
@@ -45,6 +46,7 @@ func _physics_process(_delta: float) -> void:
 	
 	if is_on_floor():
 		jumping = false
+		jumping_in_air = false
 		
 		$sprite.rotation = 0.0
 		velocity.y = 0
@@ -53,6 +55,7 @@ func _physics_process(_delta: float) -> void:
 		if Input.is_action_pressed("boost"):
 			#print("jumpped!")
 			jumping = true
+			jumping_in_air = true
 			velocity.y = jump_height
 			#print(velocity)
 		if input_dir.x == 0:
@@ -117,6 +120,10 @@ func _physics_process(_delta: float) -> void:
 			velocity += input_dir * normal_speed_boost
 		if Input.is_action_pressed("boost"):
 			velocity += input_dir * normal_speed
+				
+				
+	if jumping_in_air and not jetpack_is_boosting:
+		velocity += input_dir * normal_speed
 	
 	#throwing the jetpack lol its the same code somehow
 	if Input.is_action_just_pressed("throw"):

@@ -1,7 +1,7 @@
 extends StaticBody2D
 
-const energy_min = 15
-const energy_max = 30
+const energy_min = 3
+const energy_max = 5
 
 var energy_scene = preload("res://scenesandscripts/energy_orb.tscn")
 
