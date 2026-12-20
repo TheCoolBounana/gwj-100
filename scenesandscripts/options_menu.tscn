@@ -129,10 +129,15 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="BackButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1066946870 instance=ExtResource("2_n0kma")]
+[node name="RestartButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1066946870 instance=ExtResource("2_n0kma")]
+layout_mode = 2
+button_text = "Restart Game"
+
+[node name="BackButton" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1032837257 instance=ExtResource("2_n0kma")]
 layout_mode = 2
 button_text = "Back"
 
 [connection signal="value_changed" from="CanvasLayer/MarginContainer/VBoxContainer/MusicVolume/HSlider" to="." method="_volume_dragged"]
 [connection signal="value_changed" from="CanvasLayer/MarginContainer/VBoxContainer/SFXVolume/HSlider" to="." method="_sfx_volume_dragged"]
+[connection signal="pressed2" from="CanvasLayer/MarginContainer/VBoxContainer/RestartButton" to="." method="_restart_pressed"]
 [connection signal="pressed2" from="CanvasLayer/MarginContainer/VBoxContainer/BackButton" to="." method="_back_pressed"]

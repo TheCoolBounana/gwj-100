@@ -49,7 +49,7 @@ func generate_chunk(x_chunk_coord: int, y_chunk_coord: int):
 				if generated_chunks.has(coords) and generated_chunks[coords] != null:
 					var this_chunk_star_pos = generated_chunks[coords]
 					
-					if abs((this_chunk_star_pos - solarsystem_abs_pos).length()) <= SOLAR_SYSTEM_MAX_SIZE * 3:
+					if abs((this_chunk_star_pos - solarsystem_abs_pos).length()) <= SOLAR_SYSTEM_MAX_SIZE * 2:
 						#print("can't gnerate cuz chunk %s has a system too close!" % coords)
 						can_generate = false
 						break

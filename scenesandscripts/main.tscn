@@ -123,6 +123,7 @@ offset_bottom = 256.0
 
 [node name="OptionsButton" type="CanvasLayer" parent="." unique_id=1360805669]
 process_mode = 3
+layer = 6000
 visible = false
 
 [node name="OptionsButton" type="Control" parent="OptionsButton" unique_id=774730310]
