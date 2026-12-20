@@ -79,6 +79,7 @@ pivot_offset = Vector2(160, 128)
 
 [node name="viewport" type="SubViewport" parent="platformer/platformercontainer" unique_id=392278121]
 handle_input_locally = false
+audio_listener_enable_2d = true
 size = Vector2i(320, 256)
 render_target_update_mode = 0
 

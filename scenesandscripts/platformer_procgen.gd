@@ -59,9 +59,15 @@ func load_chunk(id: int):
 	
 	for vect in chunks[id]:
 		for y in range(vect.y):
-			cells.append(Vector2(id*CHUNK_SIZE + vect.x, 16-y))
+			var pos = Vector2(id*CHUNK_SIZE + vect.x, 16-y)
+			if y > 20:
+				get_node("../tiles").set_cell(pos, 0, Vector2i(0, 0), 1)
+			else:
+				cells.append(pos)
+			
 	
 	get_node("../tiles").set_cells_terrain_connect(cells, 0, 0)
+	
 
 func _process(delta: float) -> void:
 	var char_chunk = floor(c.position.x/CHUNK_SIZE)

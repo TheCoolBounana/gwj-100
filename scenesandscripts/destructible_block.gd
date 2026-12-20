@@ -20,6 +20,6 @@ func destroy():
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("jetpack") and modulate.a == 1.0:
+	if body.is_in_group("jetpack") and $sprite.modulate.a == 1.0:
 		body.velocity *= 0.95
 		destroy()

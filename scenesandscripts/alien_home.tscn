@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://d3wbq0204bepy"]
+
+[ext_resource type="Script" uid="uid://d31a0j1yw2lkf" path="res://scenesandscripts/alien_home.gd" id="1_2oaeg"]
+[ext_resource type="Texture2D" uid="uid://cpsemnjilccso" path="res://sprites/alien_house_bg.png" id="1_qjjea"]
+[ext_resource type="Texture2D" uid="uid://d3nqcp8dxlth0" path="res://sprites/alien_house_fg.png" id="2_2oaeg"]
+[ext_resource type="Texture2D" uid="uid://c0n0f171sudv2" path="res://sprites/alien_house_walls.png" id="3_a0xes"]
+[ext_resource type="PackedScene" uid="uid://bi1qkx045tc41" path="res://scenesandscripts/destructible_block.tscn" id="5_a0xes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oaeg"]
+size = Vector2(61, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a0xes"]
+size = Vector2(96, 42)
+
+[node name="alien_home" type="StaticBody2D" unique_id=1085698383]
+texture_filter = 1
+script = ExtResource("1_2oaeg")
+
+[node name="modulated_items" type="Node2D" parent="." unique_id=1994464254]
+
+[node name="bg" type="Sprite2D" parent="modulated_items" unique_id=1521763005]
+texture = ExtResource("1_qjjea")
+
+[node name="fg" type="Sprite2D" parent="modulated_items" unique_id=657606996]
+texture = ExtResource("2_2oaeg")
+
+[node name="walls" type="Sprite2D" parent="modulated_items" unique_id=169208686]
+texture = ExtResource("3_a0xes")
+
+[node name="destructibles" type="Node2D" parent="modulated_items" unique_id=11752253]
+
+[node name="destructible_block" parent="modulated_items/destructibles" unique_id=2107780221 instance=ExtResource("5_a0xes")]
+position = Vector2(-52, 4)
+
+[node name="destructible_block2" parent="modulated_items/destructibles" unique_id=54349650 instance=ExtResource("5_a0xes")]
+position = Vector2(-52, 12)
+
+[node name="destructible_block3" parent="modulated_items/destructibles" unique_id=1646983437 instance=ExtResource("5_a0xes")]
+position = Vector2(-60, 12)
+
+[node name="destructible_block4" parent="modulated_items/destructibles" unique_id=380263251 instance=ExtResource("5_a0xes")]
+position = Vector2(-60, 20)
+
+[node name="destructible_block5" parent="modulated_items/destructibles" unique_id=949874465 instance=ExtResource("5_a0xes")]
+position = Vector2(-52, 20)
+
+[node name="destructible_block6" parent="modulated_items/destructibles" unique_id=265363582 instance=ExtResource("5_a0xes")]
+position = Vector2(-52, 28)
+
+[node name="destructible_block7" parent="modulated_items/destructibles" unique_id=1910238082 instance=ExtResource("5_a0xes")]
+position = Vector2(-60, 28)
+
+[node name="destructible_block8" parent="modulated_items/destructibles" unique_id=1576641055 instance=ExtResource("5_a0xes")]
+position = Vector2(-60, 36)
+
+[node name="destructible_block9" parent="modulated_items/destructibles" unique_id=1693897749 instance=ExtResource("5_a0xes")]
+position = Vector2(-52, 36)
+
+[node name="destructible_block10" parent="modulated_items/destructibles" unique_id=1619474677 instance=ExtResource("5_a0xes")]
+position = Vector2(-68, 36)
+
+[node name="destructible_block11" parent="modulated_items/destructibles" unique_id=1405127903 instance=ExtResource("5_a0xes")]
+position = Vector2(-68, 28)
+
+[node name="destructible_block12" parent="modulated_items/destructibles" unique_id=533993065 instance=ExtResource("5_a0xes")]
+position = Vector2(52, 4)
+
+[node name="destructible_block13" parent="modulated_items/destructibles" unique_id=1905382627 instance=ExtResource("5_a0xes")]
+position = Vector2(52, 12)
+
+[node name="destructible_block15" parent="modulated_items/destructibles" unique_id=866604324 instance=ExtResource("5_a0xes")]
+position = Vector2(60, 20)
+
+[node name="destructible_block16" parent="modulated_items/destructibles" unique_id=2047581994 instance=ExtResource("5_a0xes")]
+position = Vector2(52, 20)
+
+[node name="destructible_block18" parent="modulated_items/destructibles" unique_id=570056377 instance=ExtResource("5_a0xes")]
+position = Vector2(60, 28)
+
+[node name="destructible_block19" parent="modulated_items/destructibles" unique_id=841191476 instance=ExtResource("5_a0xes")]
+position = Vector2(60, 36)
+
+[node name="destructible_block21" parent="modulated_items/destructibles" unique_id=32192127 instance=ExtResource("5_a0xes")]
+position = Vector2(52, 36)
+
+[node name="destructible_block22" parent="modulated_items/destructibles" unique_id=1849135789 instance=ExtResource("5_a0xes")]
+position = Vector2(52, 28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=975239888]
+position = Vector2(-22, -13)
+rotation = -0.53930676
+shape = SubResource("RectangleShape2D_2oaeg")
+one_way_collision_direction = Vector2(0, -1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=279814688]
+position = Vector2(26, -12.999999)
+rotation = 0.53930676
+shape = SubResource("RectangleShape2D_2oaeg")
+one_way_collision_direction = Vector2(0, -1)
+
+[node name="interiordetector" type="Area2D" parent="." unique_id=128996026]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interiordetector" unique_id=891921260]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_a0xes")
+
+[connection signal="body_entered" from="interiordetector" to="." method="_on_interiordetector_body_entered"]
