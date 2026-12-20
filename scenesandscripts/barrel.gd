@@ -32,6 +32,8 @@ func generate_energy(jetpack: Node):
 	for i in range(randi_range(energy_min, energy_max)):
 		var n_energy = energy_scene.instantiate()
 		get_parent().add_child(n_energy, true)
+		if !n_energy.is_inside_tree():
+			return
 		n_energy.initialize(position, goal_pos, jetpack, 1.0)
 		await get_tree().create_timer(randf() * 0.1).timeout
 

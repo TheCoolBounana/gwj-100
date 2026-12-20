@@ -31,6 +31,9 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	
+	if juice >= 100.0:
+		juice = 100.0
+	
 	$fx/lights.visible = boosting
 	$fx/Lparticles.emitting = boosting
 	$fx/Rparticles.emitting = boosting

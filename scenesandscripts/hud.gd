@@ -20,6 +20,7 @@ func set_juice_val(val: float):
 		animating = true
 		while $juice.value < val-0.5:
 			$juice.value = lerp($juice.value, val, 0.45)
+			if !is_inside_tree():return
 			await get_tree().physics_frame
 		animating = false
 	

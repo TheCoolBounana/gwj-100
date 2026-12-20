@@ -8,7 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="6_cvikc"]
 [ext_resource type="Texture2D" uid="uid://dqmx7wu67035u" path="res://sprites/straps.png" id="6_fhesb"]
 [ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="8_dep7r"]
+[ext_resource type="AudioStream" uid="uid://d27fp3lag1r5w" path="res://sounds/enter.wav" id="8_r41gs"]
 [ext_resource type="AudioStream" uid="uid://btjybo4lffi1m" path="res://sounds/obtain.wav" id="9_s7ot6"]
+[ext_resource type="AudioStream" uid="uid://putwptx3vjs0" path="res://sounds/wiggl.wav" id="11_602vc"]
+[ext_resource type="AudioStream" uid="uid://cba4plg84sgmm" path="res://sounds/floor.wav" id="12_n3jtl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q40m7"]
 size = Vector2(8, 14)
@@ -206,7 +209,7 @@ shape = SubResource("RectangleShape2D_q40m7")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1021000400]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_fhesb")
-animation = &"swim"
+animation = &"walk"
 
 [node name="fx" type="Node2D" parent="sprite" unique_id=1911282235]
 position = Vector2(0, 1.5)
@@ -254,6 +257,12 @@ volume_db = -80.0
 autoplay = true
 bus = &"SFX"
 
+[node name="jump" type="AudioStreamPlayer" parent="." unique_id=476217465]
+stream = ExtResource("8_r41gs")
+volume_db = -15.0
+pitch_scale = 4.0
+bus = &"SFX"
+
 [node name="charparticles" type="GPUParticles2D" parent="." unique_id=362195177]
 z_index = -1
 amount = 2
@@ -269,3 +278,22 @@ bus = &"SFX"
 [node name="jetpack_pickup" type="AudioStreamPlayer2D" parent="." unique_id=584972937]
 stream = ExtResource("9_s7ot6")
 bus = &"SFX"
+
+[node name="wiggle" type="AudioStreamPlayer" parent="." unique_id=1848275373]
+stream = ExtResource("11_602vc")
+volume_db = -20.0
+pitch_scale = 3.0
+bus = &"SFX"
+
+[node name="floor" type="AudioStreamPlayer" parent="." unique_id=332515127]
+stream = ExtResource("12_n3jtl")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="step" type="AudioStreamPlayer" parent="." unique_id=1573435513]
+stream = ExtResource("12_n3jtl")
+volume_db = -10.0
+pitch_scale = 4.0
+bus = &"SFX"
+
+[connection signal="frame_changed" from="sprite" to="." method="_on_sprite_frame_changed"]

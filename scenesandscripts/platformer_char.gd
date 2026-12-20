@@ -9,6 +9,7 @@ var jetpack_juice = 100.0
 
 var jetpack_is_boosting = false
 var jumping = false
+var was_on_floor = false
 
 ##movement constants##
 
@@ -44,6 +45,10 @@ func _physics_process(_delta: float) -> void:
 	)
 	
 	if is_on_floor():
+		if !was_on_floor:
+			$floor.play()
+			$floor.pitch_scale = randf() * 0.25 + 1.25
+		was_on_floor = true
 		jumping = false
 		
 		$sprite.rotation = 0.0
@@ -51,7 +56,7 @@ func _physics_process(_delta: float) -> void:
 		dir = Vector2.UP
 		
 		if Input.is_action_pressed("boost"):
-			#print("jumpped!")
+			$jump.play()
 			jumping = true
 			velocity.y = jump_height
 			#print(velocity)
@@ -64,6 +69,7 @@ func _physics_process(_delta: float) -> void:
 			velocity.x += input_dir.x * walk_accel
 		
 	else:
+		was_on_floor = false
 		#put normal space functionality HERE
 		
 		if input_dir != Vector2.ZERO:
@@ -114,6 +120,8 @@ func _physics_process(_delta: float) -> void:
 		jetpack_is_boosting = false
 		$jetpack_boost.volume_db -= _delta * 80.0
 		if Input.is_action_just_pressed("boost"):
+			$wiggle.play()
+			$wiggle.pitch_scale = randf() + 3.0
 			velocity += input_dir * normal_speed_boost
 		if Input.is_action_pressed("boost"):
 			velocity += input_dir * normal_speed
@@ -154,3 +162,8 @@ func _physics_process(_delta: float) -> void:
 	
 	#print(velocity)
 	move_and_slide()
+
+
+func _on_sprite_frame_changed() -> void:
+	if $sprite.animation == "walk" and $sprite.frame in [0, 2]:
+		$step.play()

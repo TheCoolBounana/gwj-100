@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dqsrrqinjsjn3" path="res://sounds/jetpack.wav" id="5_ja5xy"]
 [ext_resource type="AudioStream" uid="uid://da2jc6nmcglvs" path="res://sounds/jetpack_failure.wav" id="6_dohfe"]
 [ext_resource type="AudioStream" uid="uid://btjybo4lffi1m" path="res://sounds/obtain.wav" id="7_bospi"]
+[ext_resource type="AudioStream" uid="uid://putwptx3vjs0" path="res://sounds/wiggl.wav" id="7_h8lh6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vourw"]
 atlas = ExtResource("1_rw63m")
@@ -223,6 +224,12 @@ bus = &"SFX"
 [node name="jetpack_failure" type="AudioStreamPlayer" parent="." unique_id=2134797944]
 stream = ExtResource("6_dohfe")
 volume_db = -10.0
+bus = &"SFX"
+
+[node name="wiggle" type="AudioStreamPlayer" parent="." unique_id=27846516]
+stream = ExtResource("7_h8lh6")
+volume_db = -20.0
+pitch_scale = 3.0
 bus = &"SFX"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1638060831]

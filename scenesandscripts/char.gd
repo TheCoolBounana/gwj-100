@@ -117,6 +117,8 @@ func _physics_process(_delta: float) -> void:
 		jetpack_is_boosting = false
 		$jetpack_boost.volume_db -= _delta * 80.0
 		if Input.is_action_just_pressed("boost"):
+			$wiggle.play()
+			$wiggle.pitch_scale = randf() + 3.0
 			velocity += input_dir * normal_speed_boost
 		#elif Input.is_action_pressed("boost"):
 		#	if !is_on_floor():

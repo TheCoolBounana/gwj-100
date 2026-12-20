@@ -6,12 +6,35 @@
 [ext_resource type="Texture2D" uid="uid://c0n0f171sudv2" path="res://sprites/alien_house_walls.png" id="3_a0xes"]
 [ext_resource type="PackedScene" uid="uid://bi1qkx045tc41" path="res://scenesandscripts/destructible_block.tscn" id="5_a0xes"]
 [ext_resource type="PackedScene" uid="uid://k7ltvxked2dd" path="res://scenesandscripts/barrel.tscn" id="6_xgx0k"]
+[ext_resource type="Texture2D" uid="uid://bxk0elxhxtp0g" path="res://sprites/aliens.png" id="7_0xr13"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2oaeg"]
 size = Vector2(61, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a0xes"]
 size = Vector2(96, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6axs"]
+atlas = ExtResource("7_0xr13")
+region = Rect2(0, 0, 51, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvgwu"]
+atlas = ExtResource("7_0xr13")
+region = Rect2(51, 0, 51, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xgx0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6axs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvgwu")
+}],
+"loop": 1,
+"name": &"all",
+"speed": 5.0
+}]
 
 [node name="alien_home" type="StaticBody2D" unique_id=1085698383]
 texture_filter = 1
@@ -114,6 +137,13 @@ offset_right = 112.0
 offset_bottom = 23.0
 scale = Vector2(0.5, 0.5)
 text = "F - throw jetpack"
+
+[node name="aliens" type="AnimatedSprite2D" parent="." unique_id=56396363]
+z_index = -1
+position = Vector2(-0.5, 31.5)
+sprite_frames = SubResource("SpriteFrames_xgx0k")
+animation = &"all"
+frame_progress = 0.87164265
 
 [node name="barrel" parent="." unique_id=104687992 instance=ExtResource("6_xgx0k")]
 position = Vector2(-16, 40)

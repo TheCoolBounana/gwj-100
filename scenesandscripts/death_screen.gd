@@ -1,5 +1,6 @@
 extends Control
 
+const LY_CONSTANT = 3.104 * pow(10, 16)
 const DEATH_MESSAGES = [
 	"The sun is a deadly laser",
 	"You received a deadly heatstroke",
@@ -15,7 +16,8 @@ func show_death_screen(star_color,death_message_id, score):
 	
 	$GuiContainer/VBoxContainer.modulate = Color(1,1,1,0)
 	$GuiContainer/VBoxContainer/TopText2.text = DEATH_MESSAGES[death_message_id]
-	$GuiContainer/VBoxContainer/Score.text = "You traveled: %s feet." % score
+	$GuiContainer/VBoxContainer/Score.text = "You traveled %s feet" % score
+	$GuiContainer/VBoxContainer/ly.text = "(That's %s light years)" % (score / LY_CONSTANT)
 	
 	$FadeUI.visible = true
 	$FadeUI/ColorRect.color = Color(star_color_start,0)
